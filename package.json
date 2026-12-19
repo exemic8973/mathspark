@@ -1,0 +1,9 @@
+{
+  "name": "mathspark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MathSpark — interactive math practice for grades K-6",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
