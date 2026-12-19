@@ -26,7 +26,7 @@ function loadState() {
     });
   } catch (e) { return JSON.parse(JSON.stringify(DEFAULTS)); }
 }
-function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} if (window.MSAuth) window.MSAuth.queueSync(); }
 function topicState(id) {
   if (!S.topics[id]) S.topics[id] = { level: 1, correct: 0, wrong: 0, fuCorrect: 0, fuWrong: 0 };
   return S.topics[id];

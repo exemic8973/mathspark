@@ -29,6 +29,8 @@ function bearer(req) {
 }
 
 // Returns the account row for the bearer token, or null if missing/invalid.
+// A student token is scoped: role becomes 'student' and profileId is set,
+// so role checks (e.g. profiles.js) correctly deny student tokens.
 async function getUser(req) {
   const payload = verifyToken(bearer(req));
   if (!payload) return null;
@@ -37,7 +39,13 @@ async function getUser(req) {
     'SELECT id, email, role, name FROM ms_accounts WHERE id = $1',
     [payload.uid]
   );
-  return rows[0] || null;
+  const user = rows[0];
+  if (!user) return null;
+  if (payload.role === 'student') {
+    user.role = 'student';
+    user.profileId = payload.pid || null;
+  }
+  return user;
 }
 
 // Resolve a profile by id and check the token may access it.
