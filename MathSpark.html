@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MathSpark — Grades K–6 Math</title>
+<style>
+:root{
+  --bg:#f5f2ea;--card:#ffffff;--ink:#243044;--muted:#67758c;--line:#e7e1d3;
+  --teal:#0e9e9e;--coral:#f4745c;--amber:#f5a623;--violet:#7a68f0;--green:#31b06d;--blue:#3aa0ff;
+  --shadow:0 10px 26px rgba(36,48,68,.10);--r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:ui-rounded,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  background:
+    radial-gradient(1100px 420px at 88% -80px,#ffe8c266,transparent),
+    radial-gradient(900px 460px at -120px 260px,#c6efee66,transparent),
+    var(--bg);
+  color:var(--ink);min-height:100vh;
+}
+body.focus{
+  --bg:#181a27;--card:#232636;--ink:#edeffa;--muted:#9aa3c0;--line:#3a4160;
+  --shadow:0 10px 26px rgba(0,0,0,.35);
+  background:radial-gradient(900px 500px at 50% -120px,#2c3150,transparent),var(--bg);
+}
+body.focus #topbar{display:none}
+body.focus #focusbar{display:flex}
+.hidden{display:none!important}
+
+/* ---------- header ---------- */
+#topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;cursor:pointer;user-select:none}
+.brand b{color:var(--teal)}
+.chips{display:flex;align-items:center;gap:8px}
+.chip{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-size:14px;box-shadow:var(--shadow);
+}
+.iconbtn{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;width:38px;height:38px;
+  font-size:17px;cursor:pointer;box-shadow:var(--shadow);
+}
+.iconbtn:hover{transform:translateY(-1px)}
+
+/* ---------- layout ---------- */
+main{max-width:1060px;margin:0 auto;padding:22px 18px 90px}
+.screen{display:none}
+.screen.active{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1.title{font-size:26px;margin:6px 0 2px}
+.subtitle{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+/* ---------- home ---------- */
+.home-top{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.goal-card{
+  flex:1;min-width:260px;display:flex;align-items:center;gap:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow);
+}
+.goal-card .gtext b{font-size:17px}
+.goal-card .gtext div{color:var(--muted);font-size:13px;margin-top:2px}
+.ring{position:relative;width:84px;height:84px;flex:0 0 84px}
+.ring svg{transform:rotate(-90deg)}
+.ring .rlabel{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--teal);
+}
+.quick-card{
+  flex:1;min-width:260px;background:linear-gradient(120deg,#0e9e9e,#31b06d);
+  color:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.quick-card .qbtn{
+  background:#fff;color:#0e7c7c;border:none;border-radius:12px;padding:11px 14px;
+  font-size:15px;font-weight:800;cursor:pointer;width:fit-content;
+}
+.quick-card .qbtn:hover{transform:translateY(-1px)}
+.focusbtn{
+  background:linear-gradient(120deg,#7a68f0,#3aa0ff);color:#fff;border:none;
+  border-radius:12px;padding:11px 16px;font-size:15px;font-weight:800;cursor:pointer;
+}
+.focusbtn:hover{transform:translateY(-1px)}
+
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);
+}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
+}
+.tcard .band{height:6px}
+.band.g4{background:var(--teal)}.band.g5{background:var(--amber)}.band.g6{background:var(--violet)}
+.band.g0{background:var(--coral)}.band.g1{background:var(--green)}.band.g2{background:var(--blue)}.band.g3{background:#e0559b}
+/* daily practice worksheet */
+.wp-sheet{max-width:780px;margin:0 auto;padding:26px}
+.wp-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.wp-title{font-size:19px;font-weight:800}
+.wp-date{font-size:13px;color:var(--muted)}
+.wp-names{font-size:14px;margin-bottom:16px}
+.wp-items{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.wp-item{display:flex;gap:8px;align-items:flex-start;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px}
+.wp-num{font-weight:800;flex:0 0 auto}
+.wp-q{font-size:15px;line-height:1.45;flex:1}
+.wp-blank{flex:0 0 54px;border-bottom:2px solid var(--ink);height:22px}
+.wp-footer{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+.wp-key{margin-top:14px;border-top:1.5px solid var(--line);padding-top:10px;font-size:12.5px;line-height:1.9}
+.wp-key span{display:inline-block;margin-right:14px}
+.wp-actions{max-width:780px;margin:14px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:640px){.wp-items{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}
+  #topbar,#focusbar,.backrow,.wp-actions{display:none!important}
+  #app{padding:0;max-width:none}
+  .screen{display:none!important}
+  .screen.active{display:block!important}
+  .wp-sheet{box-shadow:none!important;border:none!important}
+  .wp-item{break-inside:avoid}
+}
+.tcard .tbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tcard .tname{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.tcard .tblurb{font-size:13px;color:var(--muted);flex:1}
+.stars{color:var(--amber);font-size:14px;letter-spacing:2px}
+.mbar{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.tactions{display:flex;gap:8px}
+.btn{
+  border:none;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;
+  cursor:pointer;background:var(--teal);color:#fff;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn.coral{background:var(--coral)}
+.btn.violet{background:var(--violet)}
+.btn.amber{background:var(--amber)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:7px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+
+/* ---------- learn ---------- */
+.learn-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;max-width:760px}
+.learn-card h2{margin:0 0 10px;font-size:22px}
+.learn-card p{line-height:1.55;font-size:15px}
+.learn-card ul{line-height:1.6;font-size:15px;padding-left:20px}
+.demo-box{background:color-mix(in srgb,var(--teal) 8%,transparent);border:1px dashed var(--teal);border-radius:12px;padding:14px;margin:14px 0}
+.demo-box .dprompt{font-weight:800;margin-bottom:8px}
+.demo-box .dexplain{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+.backrow{margin:0 0 14px}
+
+/* ---------- practice ---------- */
+.practice-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.p-topic{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.lvl{color:var(--amber);letter-spacing:2px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.prompt-card{max-width:720px}
+.prompt{font-size:20px;line-height:1.5;margin-bottom:16px}
+.prompt .frac-inline{display:inline-block;text-align:center;vertical-align:middle;font-weight:800}
+.inputs{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.numin{
+  font-size:22px;font-weight:800;padding:10px 14px;border:2px solid var(--line);
+  border-radius:12px;width:150px;background:var(--bg);color:var(--ink);outline:none;
+}
+.numin:focus{border-color:var(--teal)}
+.frac-input{display:flex;flex-direction:column;align-items:center;gap:4px}
+.frac-input .numin{width:90px;text-align:center;padding:8px}
+.frac-input .fbar{width:90px;height:3px;background:var(--ink);border-radius:2px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.opt{
+  text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:12px;padding:12px 14px;font-size:15px;cursor:pointer;font-weight:700;
+}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--card))}
+.p-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fb{border-radius:12px;padding:13px 15px;margin-top:14px;font-size:15px;line-height:1.5;animation:fadein .25s}
+.fb.ok{background:color-mix(in srgb,var(--green) 14%,var(--card));border:1.5px solid var(--green)}
+.fb.no{background:color-mix(in srgb,var(--coral) 12%,var(--card));border:1.5px solid var(--coral)}
+.hintbox{background:color-mix(in srgb,var(--amber) 12%,var(--card));border:1px dashed var(--amber);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.5}
+
+/* ---------- steps ---------- */
+.steps-area{max-width:720px;margin-top:18px}
+.step{
+  display:flex;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px;
+  animation:fadein .3s ease;
+}
+.step-n{
+  flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;
+}
+.step-body{flex:1;font-size:15px;line-height:1.55}
+.step-body b.st{display:block;margin-bottom:4px}
+.stepviz{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+.stepviz svg{max-width:100%;height:auto}
+.align-pre{
+  font-family:ui-monospace,Consolas,monospace;font-size:19px;line-height:1.5;
+  background:var(--bg);border-radius:10px;padding:10px 14px;display:inline-block;margin-top:8px;
+}
+.lt-pre{font-family:ui-monospace,Consolas,monospace;font-size:18px;line-height:1.6;background:var(--bg);border-radius:10px;padding:10px 16px;display:inline-block;margin-top:8px}
+mark{background:color-mix(in srgb,var(--amber) 45%,transparent);border-radius:4px;padding:0 3px}
+
+/* ---------- follow-up ---------- */
+.follow-area{max-width:720px;margin-top:18px}
+.fu-badge{
+  display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--violet) 14%,var(--card));
+  border:1px solid var(--violet);color:var(--violet);border-radius:999px;padding:5px 12px;
+  font-size:13px;font-weight:800;margin-bottom:12px;
+}
+.done-card{text-align:center;padding:26px}
+.done-card .big{font-size:40px}
+.done-card h3{margin:8px 0 4px}
+.done-card p{color:var(--muted)}
+
+/* ---------- focus bar ---------- */
+#focusbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;gap:16px;
+  background:color-mix(in srgb,#14162a 92%,transparent);border-top:1px solid #3a4160;
+  padding:10px 18px;color:#edeffa;backdrop-filter:blur(8px);
+}
+.f-ring{position:relative;width:46px;height:46px;flex:0 0 46px}
+.f-ring svg{transform:rotate(-90deg)}
+.f-ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.f-info{font-size:14px;flex:1}
+#focusbar .btn.ghost{color:#edeffa;border-color:#3a4160}
+body.focus .prompt-card,body.focus .card{border-color:#3a4160}
+body.focus .numin{background:#1b1e30;border-color:#3a4160;color:#edeffa}
+body.focus .opt{background:#1b1e30;border-color:#3a4160;color:#edeffa}
+
+/* ---------- modal ---------- */
+#modalBackdrop{
+  position:fixed;inset:0;background:rgba(20,24,40,.45);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+#modalBackdrop.show{display:flex}
+#modal{
+  background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);
+  max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px;
+}
+#modal h3{margin:0 0 12px}
+#modal .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+#modal select,#modal input[type=number]{
+  padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font-size:14px;background:var(--bg);color:var(--ink);
+}
+.mactions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.report-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.report-table td,.report-table th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.muted{color:var(--muted)}
+
+footer.credits{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media (max-width:640px){
+  .prompt{font-size:18px}
+  main{padding:16px 12px 100px}
+}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand" id="brandBtn" title="Home">✨ <span>Math<b>Spark</b></span></div>
+  <div class="chips">
+    <div class="chip" title="Day streak">🔥 <b id="streakVal">0</b></div>
+    <div class="chip" title="XP">⭐ <b id="xpVal">0</b> XP</div>
+    <button class="iconbtn" id="btnReport" title="Progress report">📊</button>
+    <button class="iconbtn" id="btnSettings" title="Settings">⚙️</button>
+    <button class="iconbtn" id="btnHelp" title="For grown-ups">❔</button>
+  </div>
+</header>
+
+<div id="focusbar">
+  <div class="f-ring">
+    <svg width="46" height="46" viewBox="0 0 46 46">
+      <circle cx="23" cy="23" r="19" fill="none" stroke="#3a4160" stroke-width="4"/>
+      <circle id="fRingCircle" cx="23" cy="23" r="19" fill="none" stroke="#7a68f0" stroke-width="4"
+        stroke-dasharray="119.4" stroke-dashoffset="0" stroke-linecap="round"/>
+    </svg>
+    <span id="fTime">15:00</span>
+  </div>
+  <div class="f-info">🎯 Focus Session — <b id="fDone">0</b> problems solved. Stay with it — you've got this!</div>
+  <button class="btn ghost small" id="fEnd">End session</button>
+</div>
+
+<main id="app">
+  <section id="screen-home" class="screen active"></section>
+  <section id="screen-learn" class="screen"></section>
+  <section id="screen-practice" class="screen"></section>
+  <section id="screen-daily" class="screen"></section>
+</main>
+
+<div id="modalBackdrop"><div id="modal"></div></div>
+
+<script>
+'use strict';
+/* ================= Visualization builders (return SVG/HTML strings) ================= */
+const V = (() => {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const wrap = (inner, h) =>
+    `<svg viewBox="0 0 640 ${h}" style="width:100%;height:auto;display:block" role="img">${inner}</svg>`;
+
+  /* Number line with marks, pointer and distance arrows */
+  function numLine({ min, max, marks = [], pointer = null, pointerLabel = '', title = '', distances = [] }) {
+    const W = 640, H = 185, x0 = 55, x1 = 585, y = 95;
+    const span = (max - min) || 1;
+    const X = (v) => x0 + ((v - min) / span) * (x1 - x0);
+    let s = '';
+    if (title) s += `<text x="${W / 2}" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">${esc(title)}</text>`;
+    s += `<line x1="${x0 - 20}" y1="${y}" x2="${x1 + 20}" y2="${y}" stroke="#94a3b8" stroke-width="3"/>`;
+    s += `<path d="M ${x0 - 20} ${y} l 13 -6 v 12 z" fill="#94a3b8"/><path d="M ${x1 + 20} ${y} l -13 -6 v 12 z" fill="#94a3b8"/>`;
+    for (const m of marks) {
+      const x = X(m);
+      s += `<line x1="${x}" y1="${y - 9}" x2="${x}" y2="${y + 9}" stroke="#243044" stroke-width="2.5"/>`;
+      s += `<text x="${x}" y="${y + 30}" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">${esc(m)}</text>`;
+    }
+    if (pointer != null) {
+      const x = X(pointer);
+      s += `<line x1="${x}" y1="${y - 36}" x2="${x}" y2="${y - 9}" stroke="#f4745c" stroke-width="2" stroke-dasharray="4 4"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="7" fill="#f4745c" stroke="#fff" stroke-width="2"/>`;
+      s += `<text x="${x}" y="${y - 44}" text-anchor="middle" font-size="15" font-weight="800" fill="#f4745c">${esc(pointerLabel || String(pointer))}</text>`;
+    }
+    distances.forEach((d, i) => {
+      const xa = X(d.from), xb = X(d.to);
+      const yy = y + 52 + i * 22;
+      s += `<line x1="${xa}" y1="${yy}" x2="${xb}" y2="${yy}" stroke="#0e9e9e" stroke-width="2.5"/>`;
+      s += `<text x="${(xa + xb) / 2}" y="${yy + 15}" text-anchor="middle" font-size="13" font-weight="700" fill="#0e9e9e">${esc(d.label)}</text>`;
+    });
+    return wrap(s, H);
+  }
+
+  /* Area model: aParts × bParts grid with partial products */
+  function areaModel(aParts, bParts, title = '') {
+    const sumA = aParts.reduce((s, p) => s + p, 0);
+    const sumB = bParts.reduce((s, p) => s + p, 0);
+    const W = 640, H = 310, x0 = 120, y0 = 70, gw = 430, gh = 195;
+    let s = '';
+    if (title) s += `<text x="${W / 2}" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">${esc(title)}</text>`;
+    const colX = [x0]; let cx = x0;
+    for (const p of aParts) { const w = gw * p / sumA; colX.push(cx + w); cx += w; }
+    const rowY = [y0]; let cy = y0;
+    for (const p of bParts) { const h = gh * p / sumB; rowY.push(cy + h); cy += h; }
+    const colors = ['#fde3d7', '#dff3e8', '#e3ecfd', '#f3e3fd', '#fff3d6', '#ffddeF'];
+    let k = 0;
+    for (let i = 0; i < aParts.length; i++) {
+      for (let j = 0; j < bParts.length; j++) {
+        const x = colX[i], y = rowY[j], w = colX[i + 1] - colX[i], h = rowY[j + 1] - rowY[j];
+        s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${colors[k % 6]}" stroke="#243044" stroke-width="1.5"/>`;
+        s += `<text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#243044">${aParts[i] * bParts[j]}</text>`;
+        k++;
+      }
+    }
+    for (let i = 0; i < aParts.length; i++) {
+      const x = (colX[i] + colX[i + 1]) / 2;
+      s += `<text x="${x}" y="${y0 - 14}" text-anchor="middle" font-size="16" font-weight="800" fill="#0e9e9e">${esc(aParts[i])}</text>`;
+    }
+    for (let j = 0; j < bParts.length; j++) {
+      const y = (rowY[j] + rowY[j + 1]) / 2 + 5;
+      s += `<text x="${x0 - 16}" y="${y}" text-anchor="end" font-size="16" font-weight="800" fill="#f4745c">${esc(bParts[j])}</text>`;
+    }
+    s += `<rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" fill="none" stroke="#243044" stroke-width="2.5"/>`;
+    return wrap(s, H);
+  }
+
+  /* Fraction × fraction area model with shaded overlap */
+  function fracMulViz(a, b, c, d) {
+    const W = 640, H = 300, x0 = 110, y0 = 55, gw = 440, gh = 205;
+    let s = '';
+    s += `<text x="${W / 2}" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">${esc(a)}/${esc(b)} of ${esc(c)}/${esc(d)} — the dark part is the answer</text>`;
+    // columns: b equal parts, shade first a
+    for (let i = 0; i < b; i++) {
+      const x = x0 + (gw / b) * i;
+      s += `<rect x="${x}" y="${y0}" width="${gw / b}" height="${gh}" fill="${i < a ? '#bfe9e9' : '#ffffff'}" stroke="#94a3b8" stroke-width="1"/>`;
+    }
+    // rows: d equal parts, shade first c
+    for (let j = 0; j < d; j++) {
+      const y = y0 + (gh / d) * j;
+      s += `<rect x="${x0}" y="${y}" width="${gw}" height="${gh / d}" fill="${j < c ? '#f4745c55' : 'transparent'}" stroke="#94a3b8" stroke-width="1"/>`;
+    }
+    // overlap
+    s += `<rect x="${x0}" y="${y0}" width="${gw * a / b}" height="${gh * c / d}" fill="#0e9e9e" opacity="0.55" stroke="#243044" stroke-width="2"/>`;
+    s += `<text x="${x0 + gw * a / (2 * b)}" y="${y0 + gh * c / (2 * d) + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="#123">${a * c}/${b * d}</text>`;
+    s += `<rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" fill="none" stroke="#243044" stroke-width="2.5"/>`;
+    s += `<text x="${x0 + gw / 2}" y="${y0 + gh + 26}" text-anchor="middle" font-size="14" fill="#67758c">Columns show ${esc(b)} equal parts (${esc(a)} shaded) · rows show ${esc(d)} equal parts (${esc(c)} shaded)</text>`;
+    return wrap(s, H);
+  }
+
+  /* Stacked fraction bars for comparing / common denominator */
+  function fracBarsCompare(rows) {
+    const rowH = 74, W = 640, H = rows.length * rowH + 16;
+    let s = '';
+    rows.forEach((row, ri) => {
+      const y = 10 + ri * rowH;
+      if (row.label) s += `<text x="8" y="${y + 26}" font-size="13" font-weight="700" fill="#67758c">${esc(row.label)}</text>`;
+      const bx = 150, bw = 300, bh = 42;
+      row.bars.forEach((bar, bi) => {
+        const by = y + (row.bars.length > 1 ? bi * (bh + 8) : 0);
+        const cw = bw / bar.d;
+        s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="#fff" stroke="#243044" stroke-width="1.5" rx="6"/>`;
+        for (let i = 0; i < bar.n; i++) {
+          s += `<rect x="${bx + i * cw}" y="${by}" width="${cw}" height="${bh}" fill="${bar.color || '#3aa0ff'}" opacity="0.85"/>`;
+        }
+        for (let i = 1; i < bar.d; i++) {
+          s += `<line x1="${bx + i * cw}" y1="${by}" x2="${bx + i * cw}" y2="${by + bh}" stroke="#243044" stroke-width="1"/>`;
+        }
+        s += `<text x="${bx + bw + 14}" y="${by + bh / 2 + 5}" font-size="15" font-weight="800" fill="#243044">${esc(bar.n)}/${esc(bar.d)}</text>`;
+      });
+      if (row.caption) s += `<text x="${bx}" y="${y + rowH - 12}" font-size="12" fill="#67758c">${esc(row.caption)}</text>`;
+    });
+    return wrap(s, H);
+  }
+
+  /* Balance scale for equations */
+  function balance(lhs, rhs, note = '') {
+    const W = 640, H = note ? 250 : 225;
+    let s = '';
+    s += `<path d="M 320 195 L 292 243 L 348 243 Z" fill="#7a68f0"/>`;
+    s += `<line x1="120" y1="70" x2="520" y2="70" stroke="#243044" stroke-width="5" stroke-linecap="round"/>`;
+    s += `<circle cx="320" cy="70" r="7" fill="#243044"/>`;
+    [[165, lhs], [475, rhs]].forEach(([px, txt]) => {
+      s += `<line x1="${px}" y1="72" x2="${px}" y2="128" stroke="#94a3b8" stroke-width="2"/>`;
+      s += `<path d="M ${px - 62} 128 Q ${px} 176 ${px + 62} 128 Z" fill="#dff3e8" stroke="#31b06d" stroke-width="2"/>`;
+      s += `<text x="${px}" y="150" text-anchor="middle" font-size="17" font-weight="800" fill="#243044">${esc(txt)}</text>`;
+    });
+    if (note) s += `<text x="320" y="${H - 12}" text-anchor="middle" font-size="13" fill="#67758c">${esc(note)}</text>`;
+    return wrap(s, H);
+  }
+
+  /* 100-grid for percents */
+  function hundredGrid(pct) {
+    const cell = 26, W = 640, H = 330;
+    const shaded = Math.max(0, Math.min(100, Math.round(pct)));
+    let s = '';
+    for (let i = 0; i < 100; i++) {
+      const r = Math.floor(i / 10), c = i % 10;
+      const x = 190 + c * cell, y = 24 + r * cell;
+      s += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${i < shaded ? '#0e9e9e' : '#ffffff'}" stroke="#94a3b8" stroke-width="1" opacity="${i < shaded ? 0.85 : 1}"/>`;
+    }
+    s += `<text x="${W / 2}" y="${H - 16}" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">${shaded} out of 100 squares shaded = ${esc(pct)}%</text>`;
+    return wrap(s, H);
+  }
+
+  /* Tape diagram: equal segments */
+  function tapeDiagram(segLabels, totalLabel = '') {
+    const W = 640, n = segLabels.length;
+    const segW = Math.min(130, 520 / n), x0 = (W - segW * n) / 2, y = 95, h = 56;
+    const H = totalLabel ? 190 : 165;
+    let s = '';
+    if (totalLabel) s += `<text x="${W / 2}" y="${y - 18}" text-anchor="middle" font-size="15" font-weight="800" fill="#243044">${esc(totalLabel)}</text>`;
+    segLabels.forEach((t, i) => {
+      const x = x0 + i * segW;
+      s += `<rect x="${x}" y="${y}" width="${segW}" height="${h}" fill="${i % 2 ? '#ffe9c7' : '#c6efee'}" stroke="#243044" stroke-width="1.5"/>`;
+      s += `<text x="${x + segW / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#243044">${esc(t)}</text>`;
+    });
+    s += `<line x1="${x0}" y1="${y + h + 16}" x2="${x0 + segW * n}" y2="${y + h + 16}" stroke="#0e9e9e" stroke-width="2"/>`;
+    return wrap(s, H);
+  }
+
+  /* Grid rectangle with diagonal — triangle is half */
+  function triangleGrid(b, h) {
+    const cell = Math.min(40, Math.floor(420 / Math.max(b, h)));
+    const W = 640, H = h * cell + 130, x0 = 90, y0 = 55;
+    let s = '';
+    s += `<text x="${W / 2}" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">A triangle is HALF of its rectangle: base ${esc(b)} × height ${esc(h)}</text>`;
+    for (let r = 0; r < h; r++) {
+      for (let c = 0; c < b; c++) {
+        s += `<rect x="${x0 + c * cell}" y="${y0 + r * cell}" width="${cell}" height="${cell}" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>`;
+      }
+    }
+    s += `<polygon points="${x0},${y0} ${x0 + b * cell},${y0} ${x0},${y0 + h * cell}" fill="#f5a623" opacity="0.5"/>`;
+    s += `<line x1="${x0 + b * cell}" y1="${y0}" x2="${x0}" y2="${y0 + h * cell}" stroke="#f4745c" stroke-width="3"/>`;
+    s += `<text x="${x0 + b * cell / 2}" y="${y0 + h * cell + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#243044">base = ${esc(b)}</text>`;
+    s += `<text x="${x0 - 14}" y="${y0 + h * cell / 2}" text-anchor="end" font-size="14" font-weight="700" fill="#243044">height = ${esc(h)}</text>`;
+    s += `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="15" font-weight="800" fill="#0e9e9e">Area = (${esc(b)} × ${esc(h)}) ÷ 2 = ${esc(b * h / 2)}</text>`;
+    return wrap(s, H);
+  }
+
+  /* Decimal alignment (HTML, not SVG) */
+  function decimalAlign(a, b, op = '+') {
+    const decA = (String(a).split('.')[1] || '').length;
+    const decB = (String(b).split('.')[1] || '').length;
+    const dec = Math.max(decA, decB);
+    const fa = Number(a).toFixed(dec), fb = Number(b).toFixed(dec);
+    const pad = Math.max(fa.length, fb.length);
+    const rowA = fa.padStart(pad, ' ');
+    const rowB = fb.padStart(pad, ' ');
+    const opRow = (' ' + op).padStart(pad, ' ');
+    return `<pre class="align-pre">${rowA}\n${opRow}\n${'─'.repeat(pad)}\n${rowB}</pre>`;
+  }
+
+  /* Long division layout (HTML) */
+  function longDivisionHTML(n, d, quotient) {
+    const qs = String(quotient);
+    const ns = String(n);
+    const qPad = ' '.repeat(ns.length - qs.length);
+    return `<pre class="lt-pre">${qPad}${qs}\n${' '.repeat(ns.length)}${'─'.repeat(qs.length)}\n${d}) ${ns}</pre>`;
+  }
+
+  return { numLine, areaModel, fracMulViz, fracBarsCompare, balance, hundredGrid, tapeDiagram, triangleGrid, decimalAlign, longDivisionHTML };
+})();
+</script>
+<script>
+'use strict';
+/* ================= Utilities ================= */
+function rint(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[rint(0, arr.length - 1)]; }
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+function lcm(a, b) { return a * b / gcd(a, b); }
+function frac(n, d) { const g = gcd(n, d); return { n: n / g, d: d / g }; }
+function sameFrac(x, y) { return x.n * y.d === y.n * x.d; }
+function fmtF(x) { return x.n + '/' + x.d; }
+
+const TOPICS = [];
+function topic(t) { TOPICS.push(t); }
+
+/* ================= GRADE 4 ================= */
+
+topic({
+  id: 'rounding', grade: 4, name: 'Rounding Numbers', icon: '🎯', color: '#0e9e9e',
+  blurb: 'Round to the nearest 10, 100 or 1,000 using a number line.',
+  concept: {
+    title: 'How Rounding Works',
+    body: [
+      'Rounding means finding the <b>nearest</b> ten, hundred or thousand. Picture a number line: is our number closer to the smaller multiple or the bigger one?',
+      'The shortcut: look at the digit <b>right next door</b> (one place to the right). If it is <b>5 or more</b>, round UP. If it is <b>4 or less</b>, round DOWN.'
+    ],
+    bullets: [
+      'Rounding to tens → check the ones digit.',
+      'Rounding to hundreds → check the tens digit.',
+      '5 or more ⇒ go UP.  4 or less ⇒ stay LOW.'
+    ],
+    demo: {
+      prompt: 'Round 237 to the nearest 10',
+      explain: '237 sits between 230 and 240. The ones digit is 7, and 7 ≥ 5, so we round UP to 240.',
+      build: () => V.numLine({ min: 225, max: 245, marks: [230, 240], pointer: 237, distances: [{ from: 237, to: 230, label: '7 away' }, { from: 237, to: 240, label: '3 away' }], title: '237 is closer to 240' })
+    }
+  },
+  gen(level) {
+    const places = level === 1 ? [10, 100] : level === 2 ? [10, 100, 1000] : [100, 1000, 10000];
+    const place = pick(places);
+    const n = place * rint(1, 9) + rint(1, place - 1);
+    const lower = Math.floor(n / place) * place;
+    const upper = lower + place;
+    const up = (n - lower) >= place / 2;
+    const ans = up ? upper : lower;
+    const placeName = place === 10 ? 'tens' : place === 100 ? 'hundreds' : place === 1000 ? 'thousands' : 'ten-thousands';
+    const checkName = place === 10 ? 'ones' : place === 100 ? 'tens' : 'hundreds';
+    const checkVal = place === 10 ? n % 10 : Math.floor(n / 10) % 10;
+    const targetDigit = place === 10 ? Math.floor(n / 10) % 10 : place === 100 ? Math.floor(n / 100) % 10 : Math.floor(n / 1000) % 10;
+    return {
+      promptHTML: `Round <b>${n.toLocaleString()}</b> to the nearest <b>${place.toLocaleString()}</b>.`,
+      inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+      answer: { v: ans },
+      steps: [
+        { title: `Step 1 — Find the ${placeName} place`, html: `In <b>${n.toLocaleString()}</b>, the digit in the ${placeName} place is <b>${targetDigit}</b>. Underline it — this is the digit that may change.` },
+        { title: 'Step 2 — Look at the digit to its right', html: `The ${checkName} digit is <b>${checkVal}</b>. This digit decides everything.` },
+        {
+          title: 'Step 3 — 5 or more? Round up. 4 or less? Stay low.',
+          html: `${checkVal} is ${checkVal >= 5 ? '<b>5 or more</b> ⇒ round <b>UP</b> to ' + upper.toLocaleString() : '<b>4 or less</b> ⇒ round <b>DOWN</b> to ' + lower.toLocaleString()}.`,
+          viz: V.numLine({ min: lower - place, max: upper + place, marks: [lower, upper], pointer: n, distances: [{ from: n, to: lower, label: `${n - lower} away` }, { from: n, to: upper, label: `${upper - n} away` }], title: `Where is ${n.toLocaleString()}?` })
+        },
+        { title: 'Step 4 — Write the answer', html: `Replace every digit to the right with zeros: <b>${n.toLocaleString()} ≈ ${ans.toLocaleString()}</b> (nearest ${place.toLocaleString()}).` }
+      ],
+      explain: 'Only the digit in the rounding place can change, and the digit immediately to its right decides whether it rounds up or stays.'
+    };
+  },
+  concepts: [
+    { q: 'When rounding 462 to the nearest TEN, which digit do you look at to decide?', options: ['The ones digit (2)', 'The tens digit (6)', 'The hundreds digit (4)'], a: 0, why: 'You keep the tens place and look ONE digit to the right — the ones digit. 2 < 5, so 462 rounds down to 460.' },
+    { q: 'Round 350 to the nearest hundred. What happens?', options: ['Round down to 300', 'Round UP to 400 — 5 always rounds up', 'It stays 350'], a: 1, why: 'When the deciding digit is exactly 5, the rule says round UP. So 350 → 400.' }
+  ]
+});
+
+topic({
+  id: 'multiplication', grade: 4, name: 'Multiplication: Area Model', icon: '✖️', color: '#f4745c',
+  blurb: 'Multiply bigger numbers by splitting them into place-value pieces.',
+  concept: {
+    title: 'The Area Model',
+    body: [
+      'Multiplying big numbers is easier when you <b>split</b> them into place-value pieces (tens and ones), multiply each piece, and add the results up. These are called <b>partial products</b>.',
+      'The area model draws this as a rectangle cut into smaller rectangles — each small rectangle is one partial product.'
+    ],
+    bullets: [
+      'Split each number into tens + ones (like 47 → 40 + 7).',
+      'Multiply every piece: 40×20, 40×7, 7×20, 7×7…',
+      'Add all the partial products to get the answer.'
+    ],
+    demo: {
+      prompt: '47 × 23 using the area model',
+      explain: 'Split 47 into 40 + 7 and 23 into 20 + 3. Multiply each pair: 800 + 120 + 140 + 21 = 1,081.',
+      build: () => V.areaModel([40, 7], [20, 3], '47 × 23')
+    }
+  },
+  gen(level) {
+    let a, b;
+    if (level === 1) { a = rint(12, 99); b = rint(2, 9); }
+    else if (level === 2) { a = rint(11, 99); b = rint(11, 99); }
+    else { a = rint(101, 899); b = rint(11, 99); }
+    const partsOf = (x) => {
+      const p = [];
+      if (x >= 100) { const h = Math.floor(x / 100) * 100; if (h) p.push(h); x %= 100; }
+      if (x >= 10) { const t = Math.floor(x / 10) * 10; if (t) p.push(t); x %= 10; }
+      if (x) p.push(x);
+      return p;
+    };
+    const aParts = partsOf(a);
+    const bParts = level === 1 ? [b] : partsOf(b);
+    const prods = [];
+    aParts.forEach(pa => bParts.forEach(pb => prods.push(`${pa} × ${pb} = ${pa * pb}`)));
+    const sum = prods.reduce((s, t) => s + (a * b), 0) && a * b;
+    return {
+      promptHTML: `Multiply: <b>${a} × ${b}</b> = ?`,
+      inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+      answer: { v: a * b },
+      steps: [
+        { title: 'Step 1 — Split into place-value parts', html: `<b>${a}</b> = ${aParts.join(' + ')}${level > 1 ? ` &nbsp;and&nbsp; <b>${b}</b> = ${bParts.join(' + ')}` : ` &nbsp;(${b} stays as it is)`}.` },
+        { title: 'Step 2 — Multiply every pair (partial products)', html: prods.join(';&nbsp; ') + '.' },
+        { title: 'Step 3 — Add the partial products', html: `${aParts.map(pa => bParts.map(pb => pa * pb)).flat().join(' + ')} = <b>${a * b}</b>.`, viz: V.areaModel(aParts, bParts, `${a} × ${b}`) },
+        { title: 'Answer', html: `<b>${a} × ${b} = ${a * b}</b>` }
+      ],
+      explain: 'The area model works because (tens + ones) × (tens + ones) expands into four (or fewer) smaller multiplications that are easy to add.'
+    };
+  },
+  concepts: [
+    { q: 'In the area model for 34 × 25, what two numbers do we split 34 into?', options: ['30 and 4', '3 and 4', '300 and 4'], a: 0, why: 'We split into place-value parts: 34 = 30 + 4. Then multiply 30×25 and 4×25 and add.' },
+    { q: 'Why does the area model give the right answer?', options: ['Because it uses estimation', 'Because multiplying each part and adding counts every pair exactly once (distributive property)', 'Because calculators check it'], a: 1, why: 'It is the distributive property: (30+4)×25 = 30×25 + 4×25. Every piece gets multiplied exactly once.' }
+  ]
+});
+
+topic({
+  id: 'division', grade: 4, name: 'Division & Remainders', icon: '➗', color: '#7a68f0',
+  blurb: 'Divide with long division and understand what a remainder means.',
+  concept: {
+    title: 'Long Division',
+    body: [
+      'Division asks: <b>how many times does the divisor fit into the dividend?</b> Long division does it one digit at a time: <b>divide, multiply, subtract, bring down</b> — repeat until every digit is used.',
+      'If something is left over at the end that is smaller than the divisor, that leftover is the <b>remainder</b>.'
+    ],
+    bullets: [
+      'D-M-S-B: Divide → Multiply → Subtract → Bring down.',
+      'Remainder must always be SMALLER than the divisor.',
+      'Check your work: divisor × quotient + remainder = dividend.'
+    ],
+    demo: {
+      prompt: '96 ÷ 4',
+      explain: '4 goes into 9 two times (2×4=8). 9−8=1, bring down the 6 → 16. 4 goes into 16 four times. Answer: 24, no remainder.',
+      build: () => V.longDivisionHTML(96, 4, 24)
+    }
+  },
+  gen(level) {
+    let d, q, r;
+    if (level === 1) { d = rint(2, 9); q = rint(11, 99); r = 0; }
+    else if (level === 2) { d = rint(3, 9); q = rint(11, 99); r = rint(1, d - 1); }
+    else { d = rint(4, 9); q = rint(100, 899); r = rint(1, d - 1); }
+    const n = d * q + r;
+    // simulate long division
+    const s = String(n);
+    let cur = 0; const sim = [];
+    for (let i = 0; i < s.length; i++) {
+      cur = cur * 10 + Number(s[i]);
+      const digit = Math.floor(cur / d);
+      sim.push({ cur, digit, prod: digit * d, rem: cur - digit * d });
+      cur = cur - digit * d;
+    }
+    const realSteps = sim.filter(st => st.cur > 0 || st.digit > 0);
+    const steps = [{ title: 'Step 1 — Set up the problem', html: `Divide <b>${n}</b> by <b>${d}</b>. Set up long division:`, viz: V.longDivisionHTML(n, d, q) }];
+    realSteps.forEach((st, i) => {
+      steps.push({
+        title: `Step ${i + 2} — Divide, multiply, subtract${i < realSteps.length - 1 ? ', bring down' : ''}`,
+        html: `${d} goes into <b>${st.cur}</b> <b>${st.digit}</b> time(s). ${st.digit} × ${d} = ${st.prod}. ${st.cur} − ${st.prod} = <b>${st.rem}</b>.${i < realSteps.length - 1 ? ' Bring down the next digit.' : ''}`
+      });
+    });
+    steps.push({
+      title: 'Step — Read the answer & check',
+      html: `Quotient = <b>${q}</b>, remainder = <b>${r}</b>. Check: ${d} × ${q} + ${r} = ${d * q + r} = ${n}. ✓${r ? ` The remainder ${r} is smaller than ${d}, so the division is done.` : ' Nothing is left over — it divides evenly.'}`
+    });
+    const inputs = r === 0 && level === 1
+      ? [{ type: 'number', key: 'v', label: 'Quotient' }]
+      : [{ type: 'number', key: 'q', label: 'Quotient' }, { type: 'number', key: 'r', label: 'Remainder' }];
+    return {
+      promptHTML: r === 0
+        ? `Divide: <b>${n} ÷ ${d}</b> = ?`
+        : `Divide: <b>${n} ÷ ${d}</b>. Find the quotient <b>and</b> the remainder.`,
+      inputs,
+      answer: r === 0 && level === 1 ? { v: q } : { q, r },
+      steps,
+      explain: 'Long division repeats divide → multiply → subtract → bring down. When the leftover is smaller than the divisor and no digits remain, you are done.'
+    };
+  },
+  concepts: [
+    { q: 'In 47 ÷ 5 = 9 remainder 2, why must the remainder be smaller than 5?', options: ['Because the teacher said so', 'If 5 or more were left over, 5 could fit one more time — so division would not be finished', 'Remainders are always smaller than 10'], a: 1, why: 'A leftover of 5 or more means the divisor fits at least once more, so we would keep dividing.' },
+    { q: 'Which check proves 84 ÷ 6 = 14 is correct?', options: ['6 × 14 = 84', '84 + 6 = 90', '14 − 6 = 8'], a: 0, why: 'Division and multiplication are opposites: divisor × quotient (+ remainder) must give back the dividend. 6 × 14 = 84 ✓' }
+  ]
+});
+
+/* ================= GRADE 5 ================= */
+
+topic({
+  id: 'fraction-equivalent', grade: 5, name: 'Equivalent & Comparing Fractions', icon: '🟰', color: '#31b06d',
+  blurb: 'Make equivalent fractions, fill in the blank, and compare sizes.',
+  concept: {
+    title: 'Equivalent Fractions',
+    body: [
+      'Equivalent fractions look different but name the <b>same amount</b>. Multiplying (or dividing) the top AND bottom by the same number gives an equivalent fraction.',
+      'To compare fractions with different denominators, rewrite them with a <b>common denominator</b> first — then the bigger numerator wins.'
+    ],
+    bullets: [
+      'Multiply top and bottom by the same number ⇒ same value.',
+      '2/3 = 4/6 = 8/12 — same amount, different names.',
+      'To compare: find a common denominator, then compare numerators.'
+    ],
+    demo: {
+      prompt: 'Is 3/4 bigger than 5/8?',
+      explain: 'Rewrite 3/4 as 6/8. Now compare: 6/8 > 5/8, so 3/4 is bigger.',
+      build: () => V.fracBarsCompare([
+        { label: '3/4 →', bars: [{ n: 3, d: 4, color: '#31b06d' }] },
+        { label: 'as 6/8 →', bars: [{ n: 6, d: 8, color: '#31b06d' }], caption: 'same amount, new name' },
+        { label: '5/8 →', bars: [{ n: 5, d: 8, color: '#f4745c' }] }
+      ])
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const b = rint(2, 9), a = rint(1, b - 1), k = rint(2, 9);
+      return {
+        promptHTML: `Find the missing numerator:&nbsp; <b>${a}/${b} = ?/${b * k}</b>`,
+        inputs: [{ type: 'number', key: 'v', label: 'Missing numerator' }],
+        answer: { v: a * k },
+        steps: [
+          { title: 'Step 1 — How did the denominator grow?', html: `The bottom went from ${b} to ${b * k}. That is ${b} × ${k} = ${b * k}, so it was multiplied by <b>${k}</b>.` },
+          { title: 'Step 2 — Do the same to the top', html: `Equivalent fractions multiply top AND bottom by the same number: ${a} × ${k} = <b>${a * k}</b>.` },
+          { title: 'Step 3 — Check with a picture', html: 'Both bars below shade the same amount of the whole:', viz: V.fracBarsCompare([{ label: `${a}/${b} =`, bars: [{ n: a, d: b, color: '#31b06d' }] }, { label: `${a * k}/${b * k} =`, bars: [{ n: a * k, d: b * k, color: '#31b06d' }], caption: 'same shaded amount' }]) },
+          { title: 'Answer', html: `<b>${a}/${b} = ${a * k}/${b * k}</b>` }
+        ],
+        explain: 'Whatever you multiply the denominator by, multiply the numerator by the same number — the fraction keeps the same value.'
+      };
+    }
+    if (level === 2) {
+      let b = rint(2, 9), a = rint(1, b - 1), d = rint(2, 9), c = rint(1, d - 1);
+      let guard = 0;
+      while ((a * d === c * b) && guard++ < 20) { c = rint(1, d - 1); }
+      if (a * d === c * b) { c = c === 1 ? 2 : 1; }
+      const L = lcm(b, d);
+      const na = a * (L / b), nb = c * (L / d);
+      const eq = na === nb;
+      const ansIdx = eq ? 2 : (na > nb ? 0 : 1);
+      const options = [`${a}/${b}`, `${c}/${d}`, 'They are equal'];
+      return {
+        promptHTML: `Which is larger: <b>${a}/${b}</b> or <b>${c}/${d}</b>?`,
+        inputs: [{ type: 'choice', key: 'c', label: 'Pick one', options }],
+        answer: { c: ansIdx },
+        steps: [
+          { title: 'Step 1 — Find a common denominator', html: `LCM of ${b} and ${d} is <b>${L}</b>.` },
+          { title: 'Step 2 — Rewrite both fractions', html: `${a}/${b} = <b>${na}/${L}</b>&nbsp;&nbsp;and&nbsp;&nbsp;${c}/${d} = <b>${nb}/${L}</b>.`, viz: V.fracBarsCompare([{ label: `${a}/${b} →`, bars: [{ n: na, d: L, color: '#31b06d' }] }, { label: `${c}/${d} →`, bars: [{ n: nb, d: L, color: '#f4745c' }] }]) },
+          { title: 'Step 3 — Compare the numerators', html: eq ? `${na} = ${nb}, so the fractions are <b>equal</b>.` : `${na} ${na > nb ? '>' : '<'} ${nb}, so <b>${na > nb ? a + '/' + b : c + '/' + d}</b> is larger.` },
+          { title: 'Answer', html: eq ? `<b>${a}/${b} = ${c}/${d}</b>` : `<b>${na > nb ? a + '/' + b + ' > ' + c + '/' + d : c + '/' + d + ' > ' + a + '/' + b}</b>` }
+        ],
+        explain: 'You can only compare fractions fairly once they are cut into the same-sized pieces (same denominator).'
+      };
+    }
+    // level 3: simplest form
+    const d0 = rint(3, 12), a0 = rint(1, d0 - 1);
+    const g = gcd(a0, d0);
+    const mult = g > 1 ? g : rint(2, 4);
+    const A = a0 * (g > 1 ? 1 : mult), D = d0 * (g > 1 ? 1 : mult);
+    const base = g > 1 ? { n: a0 / g, d: d0 / g } : frac(a0 * mult, d0 * mult);
+    const shown = g > 1 ? { n: a0, d: d0 } : { n: a0 * mult, d: d0 * mult };
+    return {
+      promptHTML: `Write <b>${shown.n}/${shown.d}</b> in simplest form.`,
+      inputs: [{ type: 'fraction', key: 'f', label: 'Simplest form' }],
+      answer: { f: base },
+      steps: [
+        { title: 'Step 1 — Find the greatest common factor', html: `Factors of ${shown.n}: 1${a0 > 1 ? ', …' : ''}. Factors of ${shown.d}: 1${d0 > 1 ? ', …' : ''}. The GCF is <b>${gcd(shown.n, shown.d)}</b>.` },
+        { title: 'Step 2 — Divide top and bottom by the GCF', html: `${shown.n} ÷ ${gcd(shown.n, shown.d)} = <b>${base.n}</b>,&nbsp; ${shown.d} ÷ ${gcd(shown.n, shown.d)} = <b>${base.d}</b>.`, viz: V.fracBarsCompare([{ label: `${shown.n}/${shown.d} =`, bars: [{ n: base.n, d: base.d, color: '#31b06d' }] }, { label: `simplest:`, bars: [{ n: base.n, d: base.d, color: '#0e9e9e' }], caption: 'dividing top and bottom by the GCF keeps the same amount' }]) },
+        { title: 'Answer', html: `<b>${shown.n}/${shown.d} = ${base.n}/${base.d}</b>` }
+      ],
+      explain: 'A fraction is in simplest form when the top and bottom share no common factor except 1.'
+    };
+  },
+  concepts: [
+    { q: 'Why is 2/3 equal to 6/9?', options: ['Because 6 is bigger than 2', 'Because top and bottom were both multiplied by 3 — the same amount is just cut into more pieces', 'Because 9 − 3 = 6'], a: 1, why: '2×3=6 and 3×3=9. Multiplying top and bottom by the same number changes the name, not the amount.' },
+    { q: 'Which fraction is larger: 5/6 or 7/8?', options: ['5/6', '7/8', 'Equal'], a: 1, why: 'Common denominator 24: 5/6 = 20/24 and 7/8 = 21/24. 21 > 20, so 7/8 is larger.' }
+  ]
+});
+
+topic({
+  id: 'fraction-ops', grade: 5, name: 'Adding & Subtracting Fractions', icon: '➕', color: '#f5a623',
+  blurb: 'Add and subtract fractions — same denominators first, then different ones.',
+  concept: {
+    title: 'Adding & Subtracting Fractions',
+    body: [
+      'Fractions can only be added or subtracted directly when they have the <b>same denominator</b> (same-sized pieces). Then you just add or subtract the top numbers.',
+      'When denominators differ, first rewrite each fraction with a <b>common denominator</b> (usually the least common multiple), then add or subtract the numerators.'
+    ],
+    bullets: [
+      'Same denominator ⇒ add/subtract the numerators only.',
+      'Different denominators ⇒ find the LCD first.',
+      'Always simplify your final answer.'
+    ],
+    demo: {
+      prompt: '1/4 + 2/4',
+      explain: 'Same denominator: add the tops. 1 + 2 = 3, so the answer is 3/4.',
+      build: () => V.fracBarsCompare([{ label: '1/4 +', bars: [{ n: 1, d: 4, color: '#31b06d' }] }, { label: '2/4 +', bars: [{ n: 2, d: 4, color: '#f5a623' }] }, { label: '= 3/4', bars: [{ n: 3, d: 4, color: '#0e9e9e' }] }])
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const d = rint(3, 10);
+      const sub = Math.random() < 0.4;
+      let a, b;
+      if (sub) { a = rint(2, d - 1); b = rint(1, a - 1); }
+      else { a = rint(1, d - 2); b = rint(1, d - a); }
+      const res = sub ? { n: a - b, d } : { n: a + b, d };
+      const red = frac(res.n, res.d);
+      return {
+        promptHTML: `<b>${a}/${d} ${sub ? '−' : '+'} ${b}/${d}</b> = ?`,
+        inputs: [{ type: 'fraction', key: 'f', label: 'Answer (any equivalent form is OK)' }],
+        answer: { f: res },
+        steps: [
+          { title: 'Step 1 — Check the denominators', html: `Both fractions are cut into <b>${d}</b> pieces — the same size. Great, no rewriting needed.` },
+          { title: `Step 2 — ${sub ? 'Subtract' : 'Add'} the numerators`, html: `${a} ${sub ? '−' : '+'} ${b} = <b>${res.n}</b>. The denominator stays ${d}.` },
+          { title: 'Step 3 — See it / simplify', html: red.n !== res.n ? `Simplify: ${fmtF(res)} = <b>${fmtF(red)}</b> (divide top and bottom by ${gcd(res.n, res.d)}).` : `${fmtF(res)} is already in simplest form.`, viz: V.fracBarsCompare([{ label: `${a}/${d} ${sub ? '−' : '+'} ${b}/${d} =`, bars: [{ n: res.n, d, color: '#0e9e9e' }] }]) },
+          { title: 'Answer', html: `<b>${fmtF(res)}</b>${red.n !== res.n ? ` = <b>${fmtF(red)}</b>` : ''}` }
+        ],
+        explain: 'With the same denominator, the pieces are already the same size — only count them (numerators).'
+      };
+    }
+    if (level === 2) {
+      let b = rint(2, 9), d = rint(2, 9);
+      let guard = 0;
+      while (b === d && guard++ < 20) d = rint(2, 9);
+      let a = rint(1, b - 1), c = rint(1, d - 1);
+      const sub = Math.random() < 0.4;
+      const L = lcm(b, d);
+      let na = a * (L / b), nc = c * (L / d);
+      if (sub && nc > na) { // keep the result non-negative
+        const tb = b; b = d; d = tb;
+        const ta = a; a = c; c = ta;
+        na = a * (L / b); nc = c * (L / d);
+      }
+      const realN = sub ? na - nc : na + nc;
+      const red = frac(realN, L);
+      return {
+        promptHTML: `<b>${a}/${b} ${sub ? '−' : '+'} ${c}/${d}</b> = ?`,
+        inputs: [{ type: 'fraction', key: 'f', label: 'Answer' }],
+        answer: { f: { n: realN, d: L } },
+        steps: [
+          { title: 'Step 1 — Find the LCD', html: `Denominators ${b} and ${d} are different. Least common multiple of ${b} and ${d} is <b>${L}</b>.` },
+          { title: 'Step 2 — Rewrite both fractions', html: `${a}/${b} = <b>${na}/${L}</b>&nbsp;&nbsp;and&nbsp;&nbsp;${c}/${d} = <b>${nc}/${L}</b>.`, viz: V.fracBarsCompare([{ label: `${a}/${b} →`, bars: [{ n: na, d: L, color: '#31b06d' }] }, { label: `${c}/${d} →`, bars: [{ n: nc, d: L, color: '#f5a623' }] }]) },
+          { title: 'Step 3 — Combine the numerators', html: `${na} ${sub ? '−' : '+'} ${nc} = <b>${realN}</b>, over ${L}: ${fmtF({ n: realN, d: L })}.` },
+          { title: 'Step 4 — Simplify', html: red.d === L ? 'Already in simplest form.' : `${fmtF({ n: realN, d: L })} = <b>${fmtF(red)}</b> (divide top and bottom by ${gcd(realN, L)}).` },
+          { title: 'Answer', html: `<b>${fmtF(red)}</b>` }
+        ],
+        explain: 'Different denominators = different piece sizes. Convert to the LCD so all pieces match, then combine.'
+      };
+    }
+    // level 3: subtract from one whole
+    const d = rint(4, 12), a = rint(1, d - 2);
+    const res = { n: d - a, d };
+    return {
+      promptHTML: `Mia has a pizza cut into <b>${d}</b> equal slices. She eats <b>${a}</b> slices. What fraction of the pizza is <b>left</b>?`,
+      inputs: [{ type: 'fraction', key: 'f', label: 'Fraction left' }],
+      answer: { f: res },
+      steps: [
+        { title: 'Step 1 — Write the whole as a fraction', html: `The whole pizza = ${d}/${d} (all ${d} slices).` },
+        { title: 'Step 2 — Subtract what was eaten', html: `${d}/${d} − ${a}/${d} = <b>${d - a}/${d}</b>. Same denominator ⇒ subtract the tops: ${d} − ${a} = ${d - a}.`, viz: V.fracBarsCompare([{ label: `whole ${d}/${d} −`, bars: [{ n: a, d, color: '#f4745c' }] }, { label: `left =`, bars: [{ n: d - a, d, color: '#31b06d' }] }]) },
+        { title: 'Answer', html: `<b>${d - a}/${d}</b> of the pizza is left.` }
+      ],
+      explain: 'A whole number can always be written as d/d. Subtracting removes shaded pieces from the same-sized whole.'
+    };
+  },
+  concepts: [
+    { q: 'Why can’t we add 1/2 + 1/3 by just adding the tops (2/5)?', options: ['The pieces are different sizes — we must first rewrite them with a common denominator', 'Because 5 is too small', 'You can, 2/5 is correct'], a: 0, why: '1/2 = 3/6 and 1/3 = 2/6, so 1/2 + 1/3 = 5/6 — not 2/5. Pieces must be the same size before counting.' },
+    { q: 'What is 3/4 + 1/4?', options: ['4/8', '1 (the whole)', '4/16'], a: 1, why: '3 + 1 = 4 fourths = 4/4 = 1 whole. Keep the denominator, add the tops, then simplify.' }
+  ]
+});
+
+topic({
+  id: 'fraction-multiply', grade: 5, name: 'Multiplying Fractions', icon: '✖️', color: '#3aa0ff',
+  blurb: 'Multiply fractions with an area model picture — times of a fraction makes it smaller.',
+  concept: {
+    title: 'Multiplying Fractions',
+    body: [
+      'Multiplying fractions is simpler than you think: multiply the <b>top numbers</b>, then the <b>bottom numbers</b>, then simplify.',
+      'The area model shows WHY: "2/3 of 1/2" means taking 2/3 of a strip that is already half-shaded — the overlap is the answer.'
+    ],
+    bullets: [
+      'Multiply numerators, multiply denominators: (a/b) × (c/d) = ac/bd.',
+      'Simplify at the end (or cross-simplify first).',
+      'A fraction × a fraction smaller than 1 makes the result SMALLER.'
+    ],
+    demo: {
+      prompt: '1/2 × 1/2',
+      explain: '1×1 = 1 on top, 2×2 = 4 on the bottom: the overlap is 1/4 of the whole.',
+      build: () => V.fracMulViz(1, 2, 1, 2)
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const b = rint(2, 8), a = rint(1, b - 1), c = rint(2, 6);
+      const res = { n: a * c, d: b };
+      const red = frac(res.n, res.d);
+      return {
+        promptHTML: `<b>${a}/${b} × ${c}</b> = ?`,
+        inputs: [{ type: 'fraction', key: 'f', label: 'Answer' }],
+        answer: { f: res },
+        steps: [
+          { title: 'Step 1 — Write the whole number as a fraction', html: `${c} = ${c}/1.` },
+          { title: 'Step 2 — Multiply tops, then bottoms', html: `${a} × ${c} = <b>${res.n}</b>,&nbsp; ${b} × 1 = <b>${res.d}</b> ⇒ ${fmtF(res)}.` },
+          { title: 'Step 3 — Simplify', html: red.d === res.d ? 'Already simplest.' : `Divide top and bottom by ${gcd(res.n, res.d)}: <b>${fmtF(red)}</b>.${res.n > res.d ? ` That is ${Math.floor(red.n / red.d)} whole(s) and ${red.n % red.d}/${red.d} — a mixed number.` : ''}` },
+          { title: 'Answer', html: `<b>${fmtF(red)}</b>` }
+        ],
+        explain: 'Multiplying a fraction by c copies it c times: a/b × c = (a×c)/b.'
+      };
+    }
+    const b = rint(2, 7), a = rint(1, b - 1), d = rint(2, 7), c = rint(1, d - 1);
+    const res = { n: a * c, d: b * d };
+    const red = frac(res.n, res.d);
+    const story = level === 3
+      ? `A recipe needs <b>${a}/${b}</b> cup of oats for one batch. Mira makes <b>${c}/${d}</b> of the batch. How many cups does she use?`
+      : `Multiply:`;
+    return {
+      promptHTML: level === 3 ? story : `<b>${a}/${b} × ${c}/${d}</b> = ?`,
+      inputs: [{ type: 'fraction', key: 'f', label: 'Answer' }],
+      answer: { f: res },
+      steps: [
+        { title: 'Step 1 — Set up: top × top, bottom × bottom', html: `Numerators: ${a} × ${c}. Denominators: ${b} × ${d}.`, viz: V.fracMulViz(a, b, c, d) },
+        { title: 'Step 2 — Multiply', html: `${a} × ${c} = <b>${res.n}</b>,&nbsp; ${b} × ${d} = <b>${res.d}</b> ⇒ ${fmtF(res)}.` },
+        { title: 'Step 3 — Simplify', html: red.d === res.d ? 'Already simplest.' : `GCF is ${gcd(res.n, res.d)}: <b>${fmtF(red)}</b>.` },
+        { title: 'Answer', html: `<b>${fmtF(red)}</b>${level === 3 ? ' of a cup.' : ''}` }
+      ],
+      explain: 'The area model picture shows the overlap region — that overlap IS "of" means multiply.'
+    };
+  },
+  concepts: [
+    { q: 'What is 1/2 × 1/3?', options: ['2/5', '1/6', '1/5'], a: 1, why: 'Tops: 1×1=1. Bottoms: 2×3=6. Answer 1/6. Notice the result is SMALLER than both — multiplying by a fraction "takes part of" it.' },
+    { q: 'Why is 1/2 × 3/4 smaller than 3/4?', options: ['Because we take only HALF of 3/4 — "of" means multiply', 'Because 1 is smaller than 3', 'It is not smaller'], a: 0, why: '1/2 × 3/4 asks for half of 3/4, which is less than all of 3/4. Multiplying by a number less than 1 shrinks it.' }
+  ]
+});
+
+topic({
+  id: 'decimals', grade: 5, name: 'Decimals: Add, Subtract, Multiply', icon: '🔟', color: '#7a68f0',
+  blurb: 'Line up the decimal point, then compute — and know where the point goes.',
+  concept: {
+    title: 'Working with Decimals',
+    body: [
+      'For adding and subtracting decimals, the golden rule is: <b>line up the decimal points</b>. Then add or subtract column by column, exactly like whole numbers, and drop the decimal point straight down.',
+      'For multiplying decimals, count the total decimal places in both factors — the answer must have that many decimal places.'
+    ],
+    bullets: [
+      'Add/Subtract: stack the decimal points, then compute.',
+      'Pad with zeros to make columns match: 3.4 = 3.40.',
+      'Multiply: decimal places in answer = places in factor 1 + factor 2.'
+    ],
+    demo: {
+      prompt: '3.4 + 12.56',
+      explain: 'Write 3.4 as 3.40 so the decimal points line up, then add: 16.0 — wait, carefully: 3.40 + 12.56 = 15.96.',
+      build: () => V.decimalAlign(3.4, 12.56, '+')
+    }
+  },
+  gen(level) {
+    if (level <= 2) {
+      const sub = Math.random() < 0.45;
+      let A, B; // integers in hundredths
+      if (level === 1) {
+        A = rint(11, 999); B = rint(11, 999);
+      } else {
+        const two = rint(105, 995); // exactly two decimal places
+        const one = rint(11, 99);   // exactly one decimal place
+        if (Math.random() < 0.5) { A = two; B = one * 10; } else { A = one * 10; B = two; }
+      }
+      if (sub && B > A) { const t = A; A = B; B = t; }
+      const scale = 100;
+      const a = A / scale, b = B / scale;
+      const resInt = sub ? A - B : A + B;
+      const res = resInt / scale;
+      return {
+        promptHTML: `<b>${a} ${sub ? '−' : '+'} ${b}</b> = ?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer', tol: 0.0001 }],
+        answer: { v: res },
+        steps: [
+          { title: 'Step 1 — Line up the decimal points', html: 'Stack the numbers so each decimal point is directly above the other. Add trailing zeros if needed:', html2: V.decimalAlign(a, b, sub ? '−' : '+') },
+          { title: 'Step 2 — Compute column by column', html: `Treat them as whole numbers: ${A} ${sub ? '−' : '+'} ${B} = <b>${resInt}</b>.` },
+          { title: 'Step 3 — Place the decimal point', html: `The answer keeps the same decimal places as the problem — the point goes two places from the right: <b>${Number(res.toFixed(2))}</b>.` },
+          { title: 'Answer', html: `<b>${a} ${sub ? '−' : '+'} ${b} = ${Number(res.toFixed(2))}</b>` }
+        ],
+        explain: 'Aligning decimal points lines up tenths with tenths, ones with ones — then it is ordinary column arithmetic.'
+      };
+    }
+    // level 3: decimal × whole number
+    const dec = rint(1, 2);
+    const scale = Math.pow(10, dec);
+    let A = rint(11, 999);
+    if (dec === 2 && A % 100 === 0) A += rint(1, 99);
+    else if (dec === 1 && A % 10 === 0) A += rint(1, 9);
+    const c = rint(2, 9);
+    const resInt = A * c;
+    const res = resInt / scale;
+    const a = A / scale;
+    return {
+      promptHTML: `<b>${a} × ${c}</b> = ?`,
+      inputs: [{ type: 'number', key: 'v', label: 'Your answer', tol: 0.0001 }],
+      answer: { v: res },
+      steps: [
+        { title: 'Step 1 — Ignore the decimal point', html: `Multiply as whole numbers: ${A} × ${c} = <b>${resInt}</b>.` },
+        { title: 'Step 2 — Count decimal places', html: `<b>${a}</b> has ${dec} decimal place(s); ${c} has 0. Total = <b>${dec}</b>.` },
+        { title: 'Step 3 — Put the point back', html: `The answer needs ${dec} decimal place(s): <b>${Number(res.toFixed(dec))}</b>.` },
+        { title: 'Answer', html: `<b>${a} × ${c} = ${Number(res.toFixed(dec))}</b>` }
+      ],
+      explain: 'Decimal places add up: 1 place × 1 place = 2 places in the product. Then the digits are ordinary multiplication.'
+    };
+  },
+  concepts: [
+    { q: 'Why must decimal points be lined up when adding decimals?', options: ['So tenths align with tenths and ones with ones', 'It looks prettier', 'So the answer is always bigger'], a: 0, why: 'Each column is a place value. If points are misaligned, you would add tenths to ones — like adding apples to oranges.' },
+    { q: 'What is 0.3 × 0.4?', options: ['1.2', '0.12', '0.012'], a: 1, why: '3 × 4 = 12, and there are 2 decimal places total (1 + 1), so the answer is 0.12.' }
+  ]
+});
+</script>
+<script>
+'use strict';
+/* ================= K–3 topics (loaded after data1.js which defines helpers) ================= */
+
+/* --- local visual helpers --- */
+function dotGrid(rows, cols, emoji, dotR) {
+  dotR = dotR || 13;
+  const gap = dotR * 2 + 14;
+  const W = cols * gap + 20, H = rows * gap + 20;
+  let s = '';
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = 10 + gap / 2 + c * gap, y = 10 + gap / 2 + r * gap;
+      if (emoji) s += '<text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" font-size="' + (dotR * 1.7) + '">' + emoji + '</text>';
+      else s += '<circle cx="' + x + '" cy="' + y + '" r="' + dotR + '" fill="#0e9e9e"/>';
+    }
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;max-width:430px">' + s + '</svg>';
+}
+function rectSvg(w, h, mode, label) {
+  const W = 360, H = 230;
+  const scale = Math.min(250 / Math.max(w, h), 26);
+  const rw = w * scale, rh = h * scale;
+  const x0 = (W - rw) / 2, y0 = (H - rh) / 2 + 10;
+  let s = '';
+  if (mode === 'area') {
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + rw + '" height="' + rh + '" fill="#dff3e8" stroke="#31b06d" stroke-width="3" rx="4"/>';
+    for (let i = 1; i < w; i++) s += '<line x1="' + (x0 + i * scale) + '" y1="' + y0 + '" x2="' + (x0 + i * scale) + '" y2="' + (y0 + rh) + '" stroke="#9fd4b6" stroke-width="1.5"/>';
+    for (let j = 1; j < h; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * scale) + '" x2="' + (x0 + rw) + '" y2="' + (y0 + j * scale) + '" stroke="#9fd4b6" stroke-width="1.5"/>';
+  } else {
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + rw + '" height="' + rh + '" fill="#e3ecfd" stroke="#3aa0ff" stroke-width="3" rx="4"/>';
+  }
+  s += '<text x="' + (x0 + rw / 2) + '" y="' + (y0 - 10) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#243044">' + w + ' cm</text>';
+  s += '<text x="' + (x0 - 10) + '" y="' + (y0 + rh / 2 + 5) + '" text-anchor="end" font-size="15" font-weight="700" fill="#243044">' + h + ' cm</text>';
+  if (label) s += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="14" font-weight="700" fill="#0e9e9e">' + label + '</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block">' + s + '</svg>';
+}
+function tensOnesSvg(t, o) {
+  const barW = 13, barH = 66, gap = 9;
+  let s = '';
+  for (let i = 0; i < t; i++) {
+    const x = 14 + i * (barW + gap);
+    s += '<rect x="' + x + '" y="16" width="' + barW + '" height="' + barH + '" rx="3" fill="#7a68f0"/>';
+    s += '<line x1="' + x + '" y1="' + (16 + barH / 3) + '" x2="' + (x + barW) + '" y2="' + (16 + barH / 3) + '" stroke="#fff" stroke-width="1.5"/>';
+    s += '<line x1="' + x + '" y1="' + (16 + 2 * barH / 3) + '" x2="' + (x + barW) + '" y2="' + (16 + 2 * barH / 3) + '" stroke="#fff" stroke-width="1.5"/>';
+  }
+  const ox = 14 + t * (barW + gap) + 20;
+  for (let i = 0; i < o; i++) {
+    s += '<circle cx="' + (ox + (i % 5) * 20) + '" cy="' + (28 + Math.floor(i / 5) * 22) + '" r="8" fill="#f5a623"/>';
+  }
+  const W = Math.max(ox + Math.max(1, Math.min(o, 5)) * 20 + 12, 220), H = 100;
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;max-width:430px">' + s + '</svg>';
+}
+
+/* ================= KINDERGARTEN ================= */
+
+topic({
+  id: 'counting', grade: 0, name: 'Counting & Numbers', icon: '🔢', color: '#f4745c',
+  blurb: 'Count objects, find the number that comes next, and spot which group has more.',
+  concept: {
+    title: 'Counting Everything',
+    body: [
+      'Numbers tell us <b>how many</b> things there are. When we count, we point to <b>one thing at a time</b> and say the numbers in order: 1, 2, 3…',
+      'The <b>last number</b> you say tells how many there are in all. That is the total — the answer to "how many?"'
+    ],
+    bullets: [
+      'Count one at a time — never skip.',
+      'The last number you say is the total.',
+      'Numbers grow in order: after 7 comes 8, after 9 comes 10!'
+    ],
+    demo: {
+      prompt: 'How many stars do you see?',
+      explain: 'Point to each star and count: 1, 2, 3, 4, 5. There are 5 stars — the last number you say (5) is the total.',
+      build: () => dotGrid(1, 5, '⭐')
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const n = rint(1, 10), em = pick(['⭐', '🍎', '🎈', '🐶', '🚗', '🌸']);
+      return {
+        promptHTML: 'How many ' + em + ' do you see?<div style="font-size:30px;letter-spacing:10px;margin-top:10px">' + em.repeat(n) + '</div>',
+        inputs: [{ type: 'number', key: 'v', label: 'How many?' }],
+        answer: { v: n },
+        steps: [
+          { title: 'Point and count', html: 'Point to each ' + em + ' one at a time and say the numbers out loud: 1, 2, 3…' },
+          { title: 'Find the total', html: 'There are <b>' + n + '</b> ' + em + 's. The <b>last number</b> you say is always the total.', viz: dotGrid(1, n, em) }
+        ],
+        explain: 'Count one at a time — the last number you say tells how many there are.'
+      };
+    }
+    if (level === 2) {
+      const n = rint(1, 18), after = pick([true, false]);
+      const ans = after ? n + 1 : n - 1;
+      return {
+        promptHTML: 'What number comes right <b>' + (after ? 'after' : 'before') + '</b> ' + n + '?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: ans },
+        steps: [
+          { title: 'Say the counting chain', html: 'Say the numbers in order around ' + n + ': … ' + (n - 1) + ', <b>' + n + '</b>, ' + (n + 1) + ' …' },
+          { title: 'Pick the right neighbor', html: after
+            ? 'Counting goes UP, so after ' + n + ' comes <b>' + (n + 1) + '</b>.'
+            : 'Counting goes in order, so before ' + n + ' comes <b>' + (n - 1) + '</b>.' }
+        ],
+        explain: 'Counting goes 1, 2, 3… in order. The number after is one bigger; the number before is one smaller.'
+      };
+    }
+    const em = pick(['🍎', '⭐', '🎈']);
+    const a = rint(2, 9);
+    let b = rint(2, 9);
+    while (b === a) b = rint(2, 9);
+    const bigIdx = a > b ? 0 : 1;
+    return {
+      promptHTML: 'Which group has <b>MORE</b>?<div style="margin-top:10px;line-height:2"><b>A:</b> ' + em.repeat(a) + '<br><b>B:</b> ' + em.repeat(b) + '</div>',
+      inputs: [{ type: 'choice', key: 'c', label: 'Which group is bigger?', options: ['A — ' + a + ' ' + em + 's', 'B — ' + b + ' ' + em + 's'] }],
+      answer: { c: bigIdx },
+      steps: [
+        { title: 'Count group A', html: 'Count the ' + em + 's in group A one at a time: there are <b>' + a + '</b>.', viz: dotGrid(1, a, em) },
+        { title: 'Count group B', html: 'Now count group B: there are <b>' + b + '</b>.', viz: dotGrid(1, b, em) },
+        { title: 'Compare the totals', html: a > b ? '<b>' + a + '</b> is more than <b>' + b + '</b>, so group A has more.' : '<b>' + b + '</b> is more than <b>' + a + '</b>, so group B has more.' }
+      ],
+      explain: 'Count each group, then compare the totals — the bigger total has more.'
+    };
+  },
+  concepts: [
+    { q: 'You count your toys: 1, 2, 3, 4. How many toys do you have?', options: ['4 — the last number you count is the total', '2', 'You have to start over'], a: 0, why: 'When you finish counting, the LAST number you say tells the total. You counted up to 4, so there are 4 toys.' },
+    { q: 'What number comes right after 9?', options: ['10', '8', '11'], a: 0, why: 'Counting goes … 8, 9, 10. After 9 comes 10!' }
+  ]
+});
+
+topic({
+  id: 'add10', grade: 0, name: 'Adding to 10', icon: '➕', color: '#31b06d',
+  blurb: 'Add small numbers by counting up on a number line.',
+  concept: {
+    title: 'Addition Means Putting Together',
+    body: [
+      'Adding means <b>putting things together</b> to find how many there are in all. The plus sign (+) means "put together."',
+      'A great trick: start at the <b>bigger</b> number on a number line and <b>count up</b> by the other number.'
+    ],
+    bullets: [
+      'Start at the bigger number.',
+      'Count up — one jump at a time.',
+      'Where you land is the answer.'
+    ],
+    demo: {
+      prompt: '3 + 2 = ?',
+      explain: 'Start at 3 on the number line. Count up 2 jumps: 4, then 5. So 3 + 2 = 5.',
+      build: () => V.numLine({ min: 0, max: 10, marks: [3, 5], pointer: 3, distances: [{ from: 3, to: 5, label: '+2 → 5' }], title: 'Start at 3, count up 2' })
+    }
+  },
+  gen(level) {
+    let a, b;
+    if (level === 1) { a = rint(1, 4); b = rint(1, 5 - a); }
+    else if (level === 2) { a = rint(1, 8); b = rint(1, 10 - a); }
+    else {
+      a = rint(1, 8);
+      const c = rint(a + 1, 10);
+      return {
+        promptHTML: a + ' + <b>?</b> = ' + c + '<div style="font-size:14px;color:#67758c;margin-top:8px">What number makes it true?</div>',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: c - a },
+        steps: [
+          { title: 'Count up from ' + a, html: 'Start at <b>' + a + '</b> and count up until you reach <b>' + c + '</b>: ' + Array.from({ length: c - a }, (_, i) => a + 1 + i).join(', ') + '.' },
+          { title: 'Count the jumps', html: 'You made <b>' + (c - a) + '</b> jumps, so ' + a + ' + ' + (c - a) + ' = ' + c + '.', viz: V.numLine({ min: 0, max: 10, marks: [a, c], pointer: a, distances: [{ from: a, to: c, label: '+' + (c - a) }] }) }
+        ],
+        explain: 'To find the missing number, count up from the number you have until you reach the total.'
+      };
+    }
+    const sum = a + b;
+    const big = Math.max(a, b), small = Math.min(a, b);
+    return {
+      promptHTML: '<b>' + a + ' + ' + b + '</b> = ?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: sum },
+      steps: [
+        { title: 'Start at the bigger number', html: 'Start at <b>' + big + '</b> on the number line.', viz: V.numLine({ min: 0, max: 10, marks: [big], pointer: big, title: 'Start here' }) },
+        { title: 'Count up ' + small, html: 'Count up <b>' + small + '</b> jumps: ' + Array.from({ length: small }, (_, i) => big + 1 + i).join(', ') + '.', viz: V.numLine({ min: 0, max: 10, marks: [big, sum], pointer: big, distances: [{ from: big, to: sum, label: '+' + small + ' → ' + sum }] }) },
+        { title: 'You landed on the answer', html: '<b>' + a + ' + ' + b + ' = ' + sum + '</b>' }
+      ],
+      explain: 'Start at the bigger number and count up — where you land is the total.'
+    };
+  },
+  concepts: [
+    { q: 'What does 3 + 2 mean?', options: ['Put 3 and 2 together to find how many in all', 'Take 2 away from 3', 'Count how many fingers are up'], a: 0, why: 'The plus sign means put together. 3 and 2 together make 5.' },
+    { q: 'To add 6 + 3 on a number line, where do you start?', options: ['At 6, then count up 3', 'At 1, then count up 9', 'At 9, then count down'], a: 0, why: 'Start at the bigger number (6) and count up by the smaller one (3): 7, 8, 9. The answer is 9.' }
+  ]
+});
+
+topic({
+  id: 'sub10', grade: 0, name: 'Taking Away (to 10)', icon: '➖', color: '#3aa0ff',
+  blurb: 'Subtract small numbers by counting back on a number line.',
+  concept: {
+    title: 'Subtraction Means Taking Away',
+    body: [
+      'Subtraction means <b>taking away</b> to find how many are left. The minus sign (−) means "take away."',
+      'On a number line, subtraction means <b>moving left</b> — counting back, one step at a time.'
+    ],
+    bullets: [
+      'Start at the first number.',
+      'Move LEFT by the number being taken away.',
+      'Where you land is how many are left.'
+    ],
+    demo: {
+      prompt: '7 − 3 = ?',
+      explain: 'Start at 7 on the number line. Move left 3 steps: 6, 5, 4. So 7 − 3 = 4.',
+      build: () => V.numLine({ min: 0, max: 10, marks: [7, 4], pointer: 7, distances: [{ from: 7, to: 4, label: '−3 → 4' }], title: 'Start at 7, count back 3' })
+    }
+  },
+  gen(level) {
+    if (level === 3) {
+      const total = rint(4, 10), eaten = rint(1, total - 1);
+      const name = pick(['Mia', 'Leo', 'Ava', 'Sam']);
+      return {
+        promptHTML: 'There are <b>' + total + '</b> cookies on the plate. ' + name + ' eats <b>' + eaten + '</b> cookie' + (eaten > 1 ? 's' : '') + '. How many cookies are left?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: total - eaten },
+        steps: [
+          { title: 'Find the starting amount', html: 'There are <b>' + total + '</b> cookies to start.' },
+          { title: 'Take away', html: name + ' eats <b>' + eaten + '</b>, so count back ' + eaten + ' from ' + total + ': ' + Array.from({ length: eaten }, (_, i) => total - 1 - i).join(', ') + '.', viz: V.numLine({ min: 0, max: 10, marks: [total, total - eaten], pointer: total, distances: [{ from: total, to: total - eaten, label: '−' + eaten }] }) },
+          { title: 'How many are left', html: '<b>' + total + ' − ' + eaten + ' = ' + (total - eaten) + '</b> cookies left.' }
+        ],
+        explain: 'Start with the total and count back by the amount taken away.'
+      };
+    }
+    const a = level === 1 ? rint(2, 5) : rint(3, 10);
+    const b = rint(1, a - 1);
+    return {
+      promptHTML: '<b>' + a + ' − ' + b + '</b> = ?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: a - b },
+      steps: [
+        { title: 'Start at ' + a, html: 'Put your finger on <b>' + a + '</b> on the number line.', viz: V.numLine({ min: 0, max: 10, marks: [a], pointer: a, title: 'Start here' }) },
+        { title: 'Count back ' + b, html: 'Move LEFT <b>' + b + '</b> step' + (b > 1 ? 's' : '') + ': ' + Array.from({ length: b }, (_, i) => a - 1 - i).join(', ') + '.', viz: V.numLine({ min: 0, max: 10, marks: [a, a - b], pointer: a, distances: [{ from: a, to: a - b, label: '−' + b + ' → ' + (a - b) }] }) },
+        { title: 'You landed on the answer', html: '<b>' + a + ' − ' + b + ' = ' + (a - b) + '</b>' }
+      ],
+      explain: 'Subtraction means counting back — start at the first number and move left.'
+    };
+  },
+  concepts: [
+    { q: 'What does subtraction mean?', options: ['Taking away to find how many are left', 'Putting things together', 'Counting up'], a: 0, why: 'The minus sign means take away. Subtraction tells how many are left.' },
+    { q: 'There are 8 birds. 3 fly away. How many are left?', options: ['5', '11', '3'], a: 0, why: 'Start at 8 and count back 3: 7, 6, 5. So 5 birds are left. (11 would mean adding!)' }
+  ]
+});
+
+/* ================= GRADE 1 ================= */
+
+topic({
+  id: 'add20', grade: 1, name: 'Adding to 20', icon: '➕', color: '#f5a623',
+  blurb: 'Add numbers up to 20 using the make-ten strategy.',
+  concept: {
+    title: 'Make Ten to Add',
+    body: [
+      'Ten is a special number — almost everything we use is built from tens. When adding and crossing ten, the easiest trick is <b>make ten</b>.',
+      'To make ten, take a little from the second number to finish the first number up to 10, then add what is left over.'
+    ],
+    bullets: [
+      'Example: 8 + 7 → 8 needs 2 to make 10.',
+      'Take 2 from 7 → 7 becomes 5.',
+      'Now 10 + 5 = 15. That is the answer!'
+    ],
+    demo: {
+      prompt: '8 + 7 = ?',
+      explain: '8 needs 2 to make 10. Take 2 from 7 (leaving 5). Then 10 + 5 = 15. So 8 + 7 = 15.',
+      build: () => V.numLine({ min: 0, max: 20, marks: [8, 10, 15], pointer: 8, distances: [{ from: 8, to: 10, label: '+2 (make 10)' }, { from: 10, to: 15, label: '+5' }], title: '8 + 7: make ten first' })
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const a = rint(10, 17), b = rint(1, 19 - a);
+      return {
+        promptHTML: '<b>' + a + ' + ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a + b },
+        steps: [
+          { title: 'Keep the teen number', html: 'Start at <b>' + a + '</b> — it is already a teen number.' },
+          { title: 'Count on ' + b, html: 'Count on <b>' + b + '</b> more: ' + Array.from({ length: b }, (_, i) => a + 1 + i).join(', ') + '.', viz: V.numLine({ min: 0, max: 20, marks: [a, a + b], pointer: a, distances: [{ from: a, to: a + b, label: '+' + b }] }) },
+          { title: 'The answer', html: '<b>' + a + ' + ' + b + ' = ' + (a + b) + '</b>' }
+        ],
+        explain: 'Start at the bigger number and count on — no regrouping needed here.'
+      };
+    }
+    if (level === 2) {
+      let a, b, guard = 0;
+      do { a = rint(5, 12); b = rint(2, 12); guard++; } while ((a + b > 20 || (a % 10) + (b % 10) < 10) && guard < 40);
+      const need = 10 - a, left = b - need;
+      return {
+        promptHTML: '<b>' + a + ' + ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a + b },
+        steps: [
+          { title: 'Make a ten', html: '<b>' + a + '</b> needs <b>' + need + '</b> to make 10. Take ' + need + ' from ' + b + ' — that leaves <b>' + left + '</b>.' },
+          { title: 'Add what is left', html: 'Now add: <b>10 + ' + left + ' = ' + (a + b) + '</b>.', viz: V.numLine({ min: 0, max: 20, marks: [a, 10, a + b], pointer: a, distances: [{ from: a, to: 10, label: '+' + need + ' (make 10)' }, { from: 10, to: a + b, label: '+' + left }] }) },
+          { title: 'The answer', html: '<b>' + a + ' + ' + b + ' = ' + (a + b) + '</b>' }
+        ],
+        explain: 'Make ten first, then add the leftovers — that is the make-ten strategy.'
+      };
+    }
+    const given = rint(3, 9), total = rint(11, 19);
+    const name = pick(['Maya', 'Leo', 'Zoe', 'Ben']);
+    return {
+      promptHTML: name + ' has <b>' + given + '</b> stickers. Then ' + name + ' gets some more and now has <b>' + total + '</b>. How many stickers did ' + name + ' get?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: total - given },
+      steps: [
+        { title: 'Write it as an equation', html: given + ' + <b>?</b> = ' + total + '. We need the missing number.' },
+        { title: 'Count up from ' + given, html: 'Start at <b>' + given + '</b> and count up to <b>' + total + '</b>: ' + Array.from({ length: total - given }, (_, i) => given + 1 + i).join(', ') + '.' },
+        { title: 'Count the jumps', html: 'That is <b>' + (total - given) + '</b> jumps, so ' + name + ' got <b>' + (total - given) + '</b> stickers. Check: ' + given + ' + ' + (total - given) + ' = ' + total + ' ✓' }
+      ],
+      explain: 'A missing number story becomes an equation — count up from what you have to find what is missing.'
+    };
+  },
+  concepts: [
+    { q: 'To add 9 + 6 with make-ten, how much do you take from 6?', options: ['1 — because 9 needs 1 to make 10', '6 — take all of it', '3 — because 6 is even'], a: 0, why: '9 needs 1 to reach 10. Take 1 from 6 (leaving 5), then 10 + 5 = 15.' },
+    { q: 'Maya had 7 stickers and got some more. Now she has 13. How many did she get?', options: ['6', '20', '5'], a: 0, why: '7 + ? = 13. Count up from 7 to 13: that is 6 jumps. Check: 7 + 6 = 13 ✓' }
+  ]
+});
+
+topic({
+  id: 'sub20', grade: 1, name: 'Subtracting from 20', icon: '➖', color: '#e0559b',
+  blurb: 'Subtract numbers up to 20 by counting up or back.',
+  concept: {
+    title: 'Subtract by Thinking Addition',
+    body: [
+      'Subtraction asks: how many are left, or how many MORE one group has than another.',
+      'A powerful trick is <b>think addition</b>: to find 12 − 5, ask "5 plus what equals 12?" Counting up from 5 to 12 gives the answer.'
+    ],
+    bullets: [
+      '12 − 5 → count up from 5: 5 → 10 is 5, 10 → 12 is 2.',
+      '5 + 2 = 7, so 12 − 5 = 7.',
+      'Counting UP is often easier than counting back.'
+    ],
+    demo: {
+      prompt: '12 − 5 = ?',
+      explain: 'Count up from 5 to 12: 5 → 10 is 5 steps, 10 → 12 is 2 steps. That is 7 steps, so 12 − 5 = 7.',
+      build: () => V.numLine({ min: 0, max: 20, marks: [5, 12], pointer: 5, distances: [{ from: 5, to: 10, label: '+5' }, { from: 10, to: 12, label: '+2' }], title: 'Count up from 5 to 12 = 7 steps' })
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const a = rint(11, 19), b = rint(1, a % 10);
+      return {
+        promptHTML: '<b>' + a + ' − ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a - b },
+        steps: [
+          { title: 'Split the teen number', html: '<b>' + a + '</b> is ' + Math.floor(a / 10) + ' tens and ' + (a % 10) + ' ones.' },
+          { title: 'Take from the ones', html: 'Take <b>' + b + '</b> from the ones: ' + (a % 10) + ' − ' + b + ' = ' + (a % 10 - b) + '. Then ' + Math.floor(a / 10) + ' tens + ' + (a % 10 - b) + ' = <b>' + (a - b) + '</b>.' }
+        ],
+        explain: 'For teen numbers, take away from the ones place — no borrowing needed.'
+      };
+    }
+    if (level === 2) {
+      const a = rint(12, 18), b = rint((a % 10) + 1, 9);
+      const up1 = 10 - b, up2 = a - 10;
+      return {
+        promptHTML: '<b>' + a + ' − ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a - b },
+        steps: [
+          { title: 'Count up to ten', html: 'Start at <b>' + b + '</b> and count up to 10: that is <b>' + up1 + '</b> steps.', viz: V.numLine({ min: 0, max: 20, marks: [b, 10], pointer: b, distances: [{ from: b, to: 10, label: '+' + up1 }] }) },
+          { title: 'Count up to the target', html: 'From 10 to ' + a + ': that is <b>' + up2 + '</b> more step' + (up2 > 1 ? 's' : '') + '.', viz: V.numLine({ min: 0, max: 20, marks: [10, a], pointer: 10, distances: [{ from: 10, to: a, label: '+' + up2 }] }) },
+          { title: 'Add the jumps', html: up1 + ' + ' + up2 + ' = <b>' + (up1 + up2) + '</b>, so ' + a + ' − ' + b + ' = ' + (up1 + up2) + '. Check: ' + b + ' + ' + (up1 + up2) + ' = ' + a + ' ✓' }
+        ],
+        explain: 'Think addition: count up from the smaller number in easy jumps to reach the bigger one.'
+      };
+    }
+    const a = rint(11, 19), b = rint(2, a - 2);
+    const nA = pick(['Sam', 'Ana', 'Leo', 'Ivy']);
+    let nB = pick(['Ana', 'Ben', 'Zoe', 'Max']);
+    while (nB === nA) nB = pick(['Ana', 'Ben', 'Zoe', 'Max']);
+    return {
+      promptHTML: nA + ' has <b>' + a + '</b> marbles. ' + nB + ' has <b>' + b + '</b> marbles. How many <b>MORE</b> marbles does ' + nA + ' have than ' + nB + '?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: a - b },
+      steps: [
+        { title: 'Compare the two amounts', html: '"How many more" means we compare: line up ' + a + ' and ' + b + ' and find the gap between them.' },
+        { title: 'Count the gap', html: 'Count up from <b>' + b + '</b> to <b>' + a + '</b>: ' + Array.from({ length: a - b }, (_, i) => b + 1 + i).join(', ') + ' — that is <b>' + (a - b) + '</b> steps.', viz: V.numLine({ min: 0, max: 20, marks: [b, a], pointer: b, distances: [{ from: b, to: a, label: '+' + (a - b) }] }) },
+        { title: 'The answer', html: nA + ' has <b>' + (a - b) + '</b> more marbles. Check: ' + b + ' + ' + (a - b) + ' = ' + a + ' ✓' }
+      ],
+      explain: '"How many more" is a comparison — count the gap between the two numbers.'
+    };
+  },
+  concepts: [
+    { q: 'To solve 13 − 6 by thinking addition, you count up from 6. What is the answer?', options: ['7', '9', '6'], a: 0, why: '6 → 10 is 4 steps, 10 → 13 is 3 steps. 4 + 3 = 7, so 13 − 6 = 7. Check: 6 + 7 = 13 ✓' },
+    { q: 'Tom has 14 cars. He gives 5 to Ben. How many does Tom have left?', options: ['9', '19', '10'], a: 0, why: '14 − 5: count back or think 5 + ? = 14. The answer is 9. (19 would mean adding!)' }
+  ]
+});
+
+topic({
+  id: 'placevalue', grade: 1, name: 'Tens and Ones', icon: '🧱', color: '#7a68f0',
+  blurb: 'Break numbers into tens and ones, build numbers, and compare them.',
+  concept: {
+    title: 'Every Two-Digit Number Is Tens + Ones',
+    body: [
+      'In a two-digit number, the <b>left digit</b> tells how many tens there are and the <b>right digit</b> tells how many ones.',
+      'For example, 47 means 4 tens (40) and 7 ones — 40 + 7 = 47. Base-ten blocks picture it: long bars are tens, small squares are ones.'
+    ],
+    bullets: [
+      '47 = 4 tens + 7 ones = 40 + 7.',
+      'To build a number from tens and ones, add them.',
+      'To compare numbers, look at the TENS first — more tens means bigger.'
+    ],
+    demo: {
+      prompt: 'How many tens and ones are in 47?',
+      explain: 'The 4 is in the tens place (4 tens = 40) and the 7 is in the ones place (7 ones). So 47 = 4 tens + 7 ones.',
+      build: () => tensOnesSvg(4, 7)
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const n = rint(11, 99), t = Math.floor(n / 10), o = n % 10;
+      return {
+        promptHTML: 'How many <b>tens</b> and how many <b>ones</b> are in <b>' + n + '</b>?',
+        inputs: [
+          { type: 'number', key: 't', label: 'Tens' },
+          { type: 'number', key: 'o', label: 'Ones' }
+        ],
+        answer: { t: t, o: o },
+        steps: [
+          { title: 'Look at the places', html: 'In <b>' + n + '</b>, the digit <b>' + String(n)[0] + '</b> is in the tens place and <b>' + String(n)[1] + '</b> is in the ones place.', viz: tensOnesSvg(t, o) },
+          { title: 'Read the places', html: 'So <b>' + n + ' = ' + t + ' tens + ' + o + ' ones</b>. Check: ' + t + ' × 10 + ' + o + ' = ' + n + ' ✓' }
+        ],
+        explain: 'The left digit counts tens, the right digit counts ones.'
+      };
+    }
+    if (level === 2) {
+      const t = rint(2, 9), o = rint(0, 9), n = t * 10 + o;
+      return {
+        promptHTML: 'Write the number that has <b>' + t + ' tens</b> and <b>' + o + ' ones</b>.',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: n },
+        steps: [
+          { title: 'Picture the blocks', html: t + ' tens bars and ' + o + ' ones squares.', viz: tensOnesSvg(t, o) },
+          { title: 'Add them up', html: t + ' tens = <b>' + (t * 10) + '</b>, plus ' + o + ' ones = <b>' + n + '</b>.' }
+        ],
+        explain: 'Tens first (multiply by 10), then add the ones.'
+      };
+    }
+    const x = rint(11, 99);
+    let y = rint(11, 99);
+    while (y === x) y = rint(11, 99);
+    const bigIdx = x > y ? 0 : 1;
+    return {
+      promptHTML: 'Which number is <b>GREATER</b>: <b>' + x + '</b> or <b>' + y + '</b>?',
+      inputs: [{ type: 'choice', key: 'c', label: 'Pick the greater number', options: [String(x), String(y)] }],
+      answer: { c: bigIdx },
+      steps: [
+        { title: 'Compare the tens', html: '<b>' + x + '</b> has ' + Math.floor(x / 10) + ' tens. <b>' + y + '</b> has ' + Math.floor(y / 10) + ' tens.', viz: tensOnesSvg(Math.floor(x / 10), x % 10) + tensOnesSvg(Math.floor(y / 10), y % 10) },
+        { title: 'More tens means bigger', html: Math.floor(x / 10) > Math.floor(y / 10)
+          ? '<b>' + x + '</b> has more tens, so ' + x + ' > ' + y + '.'
+          : Math.floor(x / 10) < Math.floor(y / 10)
+            ? '<b>' + y + '</b> has more tens, so ' + y + ' > ' + x + '.'
+            : 'Same tens — compare the ones: ' + (x % 10) + ' vs ' + (y % 10) + ', so <b>' + Math.max(x, y) + '</b> is greater.' }
+      ],
+      explain: 'Compare tens first; if they are equal, compare ones.'
+    };
+  },
+  concepts: [
+    { q: 'In the number 47, what is the 4 worth?', options: ['4 tens — that is 40', '4 ones — that is 4', '4 hundreds — that is 400'], a: 0, why: 'The 4 sits in the tens place, so it means 4 tens = 40. The 7 in the ones place means 7.' },
+    { q: 'Which is greater: 53 or 35?', options: ['53 — it has more tens', '35 — 5 is bigger than 3', 'They are equal'], a: 0, why: '53 has 5 tens (50); 35 has only 3 tens (30). More tens means a bigger number, even though the digit 5 appears in 35 too — but in the ones place there.' }
+  ]
+});
+
+/* ================= GRADE 2 ================= */
+
+topic({
+  id: 'addsub100', grade: 2, name: 'Adding & Subtracting to 100', icon: '📚', color: '#0e9e9e',
+  blurb: 'Two-digit addition and subtraction with stacking and regrouping.',
+  concept: {
+    title: 'Stack and Regroup',
+    body: [
+      'For two-digit addition and subtraction, <b>stack the numbers</b> so ones are under ones and tens are under tens, then work column by column.',
+      'If a column is too big (adding) or too small (subtracting), <b>regroup</b>: carry a ten up, or borrow a ten down.'
+    ],
+    bullets: [
+      'Always line up: ones under ones, tens under tens.',
+      'Adding: if ones reach 10 or more, carry 1 ten.',
+      'Subtracting: if the top ones are smaller, borrow 1 ten.'
+    ],
+    demo: {
+      prompt: '47 + 35 = ?',
+      explain: 'Ones: 7 + 5 = 12 → write 2, carry 1 ten. Tens: 4 + 3 + 1 (carried) = 8. So 47 + 35 = 82.',
+      build: () => '<pre class="align-pre">  47\n+ 35\n----\n  82</pre>'
+    }
+  },
+  gen(level) {
+    const mkAdd = (carry) => {
+      let a, b, guard = 0;
+      do { a = rint(11, 88); b = rint(11, 88); guard++; }
+      while (guard < 50 && ((a % 10) + (b % 10) >= 10) !== carry);
+      return { a, b, op: '+' };
+    };
+    const mkSub = (borrow) => {
+      let a, b, guard = 0;
+      do { a = rint(21, 98); b = rint(11, a - 1); guard++; }
+      while (guard < 50 && ((a % 10) < (b % 10)) !== borrow);
+      return { a, b, op: '-' };
+    };
+    if (level === 1) {
+      const { a, b } = mkAdd(false);
+      return {
+        promptHTML: '<b>' + a + ' + ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a + b },
+        steps: [
+          { title: 'Stack the numbers', html: '<pre class="align-pre">  ' + a + '\n+ ' + b + '\n----</pre>', viz: '' },
+          { title: 'Add the ones', html: (a % 10) + ' + ' + (b % 10) + ' = <b>' + ((a % 10) + (b % 10)) + '</b> — no regrouping needed.' },
+          { title: 'Add the tens', html: Math.floor(a / 10) + ' + ' + Math.floor(b / 10) + ' = <b>' + (Math.floor(a / 10) + Math.floor(b / 10)) + '</b> tens. So the answer is <b>' + (a + b) + '</b>.' }
+        ],
+        explain: 'Stack, add ones, add tens — regroup only when a column reaches 10.'
+      };
+    }
+    if (level === 2) {
+      const q = pick(['add-carry', 'sub-borrow']);
+      const { a, b, op } = q === 'add-carry' ? mkAdd(true) : mkSub(true);
+      if (op === '+') {
+        const ones = (a % 10) + (b % 10), carry = Math.floor(ones / 10), onesD = ones % 10;
+        const tens = Math.floor(a / 10) + Math.floor(b / 10) + carry;
+        return {
+          promptHTML: '<b>' + a + ' + ' + b + '</b> = ?',
+          inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+          answer: { v: a + b },
+          steps: [
+            { title: 'Add the ones — regroup!', html: (a % 10) + ' + ' + (b % 10) + ' = ' + ones + '. That is ' + carry + ' ten and ' + onesD + ' ones: write <b>' + onesD + '</b> and carry 1.', viz: '<pre class="align-pre">  ' + a + '\n+ ' + b + '  (carry 1)\n----</pre>' },
+            { title: 'Add the tens with the carry', html: Math.floor(a / 10) + ' + ' + Math.floor(b / 10) + ' + 1 = <b>' + tens + '</b> tens.' },
+            { title: 'The answer', html: tens + ' tens and ' + onesD + ' ones = <b>' + (a + b) + '</b>.' }
+          ],
+          explain: 'When ones reach 10 or more, carry 1 ten into the tens column.'
+        };
+      }
+      const borrow = 1, topO = (a % 10) + 10, tensA = Math.floor(a / 10) - 1;
+      return {
+        promptHTML: '<b>' + a + ' − ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a - b },
+        steps: [
+          { title: 'Ones — borrow!', html: (a % 10) + ' is smaller than ' + (b % 10) + ', so borrow 1 ten: ones become ' + topO + '.', viz: '<pre class="align-pre">  ' + a + '\n− ' + b + '\n----</pre>' },
+          { title: 'Subtract the ones', html: topO + ' − ' + (b % 10) + ' = <b>' + (topO - (b % 10)) + '</b>.' },
+          { title: 'Subtract the tens', html: '(' + Math.floor(a / 10) + ' − 1 borrowed) − ' + Math.floor(b / 10) + ' = <b>' + (tensA - Math.floor(b / 10)) + '</b> tens. The answer is <b>' + (a - b) + '</b>.' }
+        ],
+        explain: 'When the top ones are smaller, borrow 1 ten to make them big enough.'
+      };
+    }
+    const op = pick(['+', '-']);
+    if (op === '+') {
+      const a = rint(15, 70), b = rint(12, 100 - a);
+      const lib = pick(['The school library', 'The book club', 'Classroom shelf']);
+      return {
+        promptHTML: lib + ' has <b>' + a + '</b> books. People donate <b>' + b + '</b> more books. How many books are there now?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a + b },
+        steps: [
+          { title: 'Find the equation', html: '"Donated more" means adding: <b>' + a + ' + ' + b + '</b>.' },
+          { title: 'Stack and solve', html: '<pre class="align-pre">  ' + a + '\n+ ' + b + '\n----</pre>' },
+          { title: 'The answer', html: 'There are <b>' + (a + b) + '</b> books now.' }
+        ],
+        explain: 'Translate the story into an equation, then stack and solve.'
+      };
+    }
+    const a = rint(30, 95), b = rint(11, a - 10);
+    const shop = pick(['The bakery', 'The toy store', 'The flower shop']);
+    return {
+      promptHTML: shop + ' had <b>' + a + '</b> items. They sell <b>' + b + '</b> during the day. How many items are left?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: a - b },
+      steps: [
+        { title: 'Find the equation', html: '"Sell" means taking away: <b>' + a + ' − ' + b + '</b>.' },
+        { title: 'Stack and solve', html: '<pre class="align-pre">  ' + a + '\n− ' + b + '\n----</pre>' },
+        { title: 'The answer', html: 'There are <b>' + (a - b) + '</b> items left.' }
+      ],
+      explain: 'Translate the story into an equation, then stack and solve.'
+    };
+  },
+  concepts: [
+    { q: 'When adding 47 + 35, what do you do first?', options: ['Add the ones (7 + 5), and regroup if they reach 10', 'Add the tens first (4 + 3)', 'It does not matter — any order works the same'], a: 0, why: 'We stack numbers and work from the ones column. 7 + 5 = 12 means write 2 and carry 1 ten.' },
+    { q: 'Why do we line up ones under ones and tens under tens?', options: ['So digits of the same value are combined together', 'To make the numbers look bigger', 'So we can use a ruler'], a: 0, why: 'Only digits with the same place value can be added or subtracted directly — that is why they must be stacked.' }
+  ]
+});
+
+topic({
+  id: 'arrays', grade: 2, name: 'Arrays & Repeated Addition', icon: '🔲', color: '#31b06d',
+  blurb: 'See multiplication as rows of objects — arrays and repeated addition.',
+  concept: {
+    title: 'Arrays: Rows × Columns',
+    body: [
+      'An <b>array</b> is objects arranged in equal rows. If every row has the same number of objects, you can count them fast: <b>rows × objects per row</b>.',
+      'Adding the same number over and over is called <b>repeated addition</b> — multiplication is the shortcut: 4 + 4 + 4 = 3 × 4.'
+    ],
+    bullets: [
+      'Array = equal rows. Count one row, then multiply by the number of rows.',
+      '4 + 4 + 4 = 3 groups of 4 = 3 × 4 = 12.',
+      'The order of the factors does not change the answer.'
+    ],
+    demo: {
+      prompt: 'How many dots are in this array? (3 rows of 4)',
+      explain: 'One row has 4 dots and there are 3 rows: 4 + 4 + 4 = 12, which is the same as 3 × 4 = 12.',
+      build: () => dotGrid(3, 4, '', 10)
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const rows = rint(2, 5), cols = rint(2, 6);
+      const em = pick(['⭐', '🍎', '⚽']);
+      return {
+        promptHTML: 'These ' + em + 's are in an array:<div style="margin:10px 0">' + dotGrid(rows, cols, em, 11) + '</div>There are <b>' + rows + '</b> rows with <b>' + cols + '</b> ' + em + 's in each row. How many ' + em + 's are there in all?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: rows * cols },
+        steps: [
+          { title: 'Count one row', html: 'One row has <b>' + cols + '</b> ' + em + 's.', viz: dotGrid(1, cols, em, 11) },
+          { title: 'Count the rows', html: 'There are <b>' + rows + '</b> equal rows: ' + Array.from({ length: rows }, (_, i) => cols).join(' + ') + ' = <b>' + (rows * cols) + '</b>.' },
+          { title: 'Use multiplication', html: rows + ' rows × ' + cols + ' per row = <b>' + (rows * cols) + '</b>.' }
+        ],
+        explain: 'Count one row, then multiply by the number of rows.'
+      };
+    }
+    if (level === 2) {
+      const c = rint(3, 9), g = rint(2, 6);
+      const addends = Array.from({ length: g }, () => c).join(' + ');
+      return {
+        promptHTML: 'Fill in the missing number:<div style="font-size:22px;margin-top:10px"><b>' + addends + ' = ' + c + ' × ?</b></div>',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: g },
+        steps: [
+          { title: 'Count the groups', html: 'The sum adds <b>' + c + '</b> exactly <b>' + g + '</b> times.' },
+          { title: 'Rewrite as multiplication', html: addends + ' = ' + g + ' groups of ' + c + ' = <b>' + c + ' × ' + g + '</b>. The missing number is <b>' + g + '</b>.' }
+        ],
+        explain: 'Repeated addition counts how many equal groups there are — that count is the missing factor.'
+      };
+    }
+    const k = rint(2, 6), c = rint(3, 9);
+    const item = pick(['pencils', 'crayons', 'cookies', 'marbles']);
+    const holder = pick(['boxes', 'bags', 'trays', 'packs']);
+    return {
+      promptHTML: 'There are <b>' + k + '</b> ' + holder + ' with <b>' + c + '</b> ' + item + ' in each ' + holder.slice(0, -1) + '. How many ' + item + ' are there in all?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: k * c },
+      steps: [
+        { title: 'Picture the array', html: k + ' groups of ' + c + ' is an array with ' + k + ' rows of ' + c + ':', viz: dotGrid(k, c, '⚪', 9) },
+        { title: 'Repeated addition', html: Array.from({ length: k }, () => c).join(' + ') + ' = <b>' + (k * c) + '</b>.' },
+        { title: 'Multiplication shortcut', html: k + ' × ' + c + ' = <b>' + (k * c) + '</b> ' + item + ' in all.' }
+      ],
+      explain: 'Equal groups become an array — repeated addition is multiplication.'
+    };
+  },
+  concepts: [
+    { q: '3 rows of 4 dots is the same as which sum?', options: ['4 + 4 + 4 = 12', '4 + 4 + 4 + 4 = 16', '3 + 4 = 7'], a: 0, why: 'Each of the 3 rows has 4 dots, so you add 4 three times: 4 + 4 + 4 = 12 = 3 × 4.' },
+    { q: 'Why is multiplication a useful shortcut?', options: ['It counts equal groups in one step instead of adding again and again', 'It makes the numbers smaller', 'It removes the need to count'], a: 0, why: 'Repeated addition like 7 + 7 + 7 + 7 is the same as 4 × 7 — multiplication counts the groups for you.' }
+  ]
+});
+
+topic({
+  id: 'sharing', grade: 2, name: 'Equal Sharing (Intro to Division)', icon: '🤝', color: '#f4745c',
+  blurb: 'Share things equally — the meaning of division.',
+  concept: {
+    title: 'Division Means Sharing Equally',
+    body: [
+      'Sharing equally means every person gets <b>the same amount</b>. Division is the math of equal sharing.',
+      'Division is also the opposite of multiplication: if 3 friends each get 4 cookies, that is 3 × 4 = 12 cookies — so 12 ÷ 3 = 4.'
+    ],
+    bullets: [
+      'Equal sharing = every group gets the same number.',
+      '12 ÷ 3 = 4 because 3 × 4 = 12.',
+      'To check a division answer, multiply it back.'
+    ],
+    demo: {
+      prompt: 'Share 12 cookies among 3 friends. How many each?',
+      explain: 'Give out cookies one at a time in a circle until all are gone. Each friend ends with 4 — because 3 × 4 = 12.',
+      build: () => dotGrid(3, 4, '🍪', 11)
+    }
+  },
+  gen(level) {
+    const k = level === 3 ? rint(2, 6) : rint(2, 5);
+    const per = level === 3 ? rint(3, 9) : rint(2, 8);
+    const n = k * per;
+    const em = pick(['🍪', '🍎', '⭐']);
+    if (level === 1) {
+      const name = pick(['Mia', 'Leo', 'Ava', 'Sam']);
+      return {
+        promptHTML: name + ' has <b>' + n + '</b> ' + em + 's and wants to share them <b>equally</b> among <b>' + k + '</b> friends. How many ' + em + 's does each friend get?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: per },
+        steps: [
+          { title: 'Picture the sharing', html: 'Hand out ' + em + 's one at a time in a circle — each round gives every friend 1:', viz: dotGrid(k, per, em, 11) },
+          { title: 'Each row is one friend', html: 'Every friend ends with the same amount: <b>' + per + '</b> ' + em + 's each.' },
+          { title: 'Check with multiplication', html: k + ' friends × ' + per + ' each = <b>' + n + '</b> ✓ That is all the ' + em + 's.' }
+        ],
+        explain: 'Share in a circle until everything is gone — each person gets the same amount.'
+      };
+    }
+    if (level === 2) {
+      return {
+        promptHTML: 'How many groups of <b>' + k + '</b> can you make from <b>' + n + '</b> objects?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: per },
+        steps: [
+          { title: 'Circle groups of ' + k, html: 'Take ' + k + ' objects at a time and circle them: you can make <b>' + per + '</b> full circles.' },
+          { title: 'That is division', html: n + ' ÷ ' + k + ' = <b>' + per + '</b>, because ' + k + ' × ' + per + ' = ' + n + ' ✓' }
+        ],
+        explain: '"How many groups of ___" is division — circle equal groups and count them.'
+      };
+    }
+    const name = pick(['Zoe', 'Ben', 'Ivy', 'Max']);
+    return {
+      promptHTML: name + ' has <b>' + n + '</b> stickers to share equally with <b>' + k + '</b> friends (including ' + name + '). How many stickers does each person get?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: per },
+      steps: [
+        { title: 'Equal sharing means division', html: 'Share ' + n + ' stickers among ' + k + ' people equally: <b>' + n + ' ÷ ' + k + '</b>.' },
+        { title: 'Use the multiplication fact', html: 'Ask: ' + k + ' × ? = ' + n + '. Since ' + k + ' × ' + per + ' = ' + n + ', the answer is <b>' + per + '</b>.' },
+        { title: 'Check', html: k + ' people × ' + per + ' stickers = ' + n + ' ✓ every sticker is shared.' }
+      ],
+      explain: 'Division undoes multiplication — find the factor that makes the sharing work.'
+    };
+  },
+  concepts: [
+    { q: '12 cookies are shared equally among 3 friends. How many does each friend get?', options: ['4', '9', '3'], a: 0, why: '12 ÷ 3 = 4, because 3 × 4 = 12. Every friend gets the same — that is what equal sharing means.' },
+    { q: 'Division is the opposite of…', options: ['Multiplication', 'Addition', 'Counting'], a: 0, why: 'Multiplication builds equal groups (3 × 4 = 12); division splits them back apart (12 ÷ 3 = 4).' }
+  ]
+});
+
+/* ================= GRADE 3 ================= */
+
+topic({
+  id: 'mult3', grade: 3, name: 'Multiplication Strategies', icon: '✖️', color: '#7a68f0',
+  blurb: 'Multiply with facts, split strategies, and word problems.',
+  concept: {
+    title: 'Break It Apart to Multiply',
+    body: [
+      'Hard multiplications become easy when you <b>split</b> a number into tens and ones, multiply each part, and add the results. This is the partial-products strategy.',
+      'Example: 23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92. Splitting works because of place value.'
+    ],
+    bullets: [
+      'Split: 23 = 20 + 3.',
+      'Multiply each part: 20 × 4 = 80 and 3 × 4 = 12.',
+      'Add the parts: 80 + 12 = 92.'
+    ],
+    demo: {
+      prompt: '23 × 4 = ?',
+      explain: 'Split 23 into 20 + 3. Then 20 × 4 = 80 and 3 × 4 = 12. Adding: 80 + 12 = 92.',
+      build: () => '<pre class="align-pre">23 × 4\n= (20 × 4) + (3 × 4)\n= 80 + 12\n= 92</pre>'
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const a = rint(2, 10), b = rint(2, 10);
+      return {
+        promptHTML: '<b>' + a + ' × ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a * b },
+        steps: [
+          { title: 'Use a fact or skip-count', html: 'Skip-count by ' + a + ', ' + b + ' times: ' + Array.from({ length: b }, (_, i) => a * (i + 1)).join(', ') + '.' },
+          { title: 'The answer', html: '<b>' + a + ' × ' + b + ' = ' + (a * b) + '</b>.' }
+        ],
+        explain: 'Multiplication facts come from skip-counting — or use a known fact to find a new one.'
+      };
+    }
+    if (level === 2) {
+      const a = rint(12, 59), b = rint(2, 9);
+      const t = Math.floor(a / 10) * 10, o = a % 10;
+      return {
+        promptHTML: '<b>' + a + ' × ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: a * b },
+        steps: [
+          { title: 'Split into tens and ones', html: '<b>' + a + ' = ' + t + ' + ' + o + '</b>.' },
+          { title: 'Multiply each part', html: t + ' × ' + b + ' = <b>' + (t * b) + '</b> and ' + o + ' × ' + b + ' = <b>' + (o * b) + '</b>.' },
+          { title: 'Add the parts', html: (t * b) + ' + ' + (o * b) + ' = <b>' + (a * b) + '</b>.' }
+        ],
+        explain: 'Split the bigger number by place value, multiply each part, then add.'
+      };
+    }
+    const k = rint(12, 29), c = rint(3, 9);
+    const item = pick(['markers', 'pencils', 'notebooks', 'crayon boxes']);
+    return {
+      promptHTML: 'A school orders <b>' + k + '</b> ' + (c === 1 ? 'box' : 'boxes') + ' of ' + item + ', with <b>' + c + '</b> in each box. How many ' + item + ' are there in all?',
+      inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+      answer: { v: k * c },
+      steps: [
+        { title: 'Find the equation', html: k + ' boxes × ' + c + ' per box = <b>' + k + ' × ' + c + '</b>.' },
+        { title: 'Split to multiply', html: k + ' = ' + (Math.floor(k / 10) * 10) + ' + ' + (k % 10) + '. Then (' + (Math.floor(k / 10) * 10) + ' × ' + c + ') + (' + (k % 10) + ' × ' + c + ') = ' + (Math.floor(k / 10) * 10 * c) + ' + ' + (k % 10 * c) + ' = <b>' + (k * c) + '</b>.' },
+        { title: 'The answer', html: 'There are <b>' + (k * c) + '</b> ' + item + ' in all.' }
+      ],
+      explain: 'Turn the story into k × c, then split one factor to multiply in pieces.'
+    };
+  },
+  concepts: [
+    { q: 'Why does 23 × 4 = (20 × 4) + (3 × 4)?', options: ['Because 23 can be split into 20 + 3, and each part is multiplied by 4', 'Because 4 is a small number', 'Because addition and multiplication are the same thing'], a: 0, why: 'Place value lets us split 23 into 20 + 3. Multiplying each part and adding gives the same answer: 80 + 12 = 92.' },
+    { q: 'What is 6 × 8?', options: ['48', '42', '54'], a: 0, why: '6 × 8 = 48. A trick: 6 × 8 = (5 × 8) + (1 × 8) = 40 + 8 = 48.' }
+  ]
+});
+
+topic({
+  id: 'divfacts', grade: 3, name: 'Division & Remainders', icon: '➗', color: '#3aa0ff',
+  blurb: 'Division facts, dividing with remainders, and checking your work.',
+  concept: {
+    title: 'Division with Remainders',
+    body: [
+      'Sometimes things do not split evenly. The leftover pieces are called the <b>remainder</b>.',
+      'Every division answer can be checked: <b>divisor × quotient + remainder = dividend</b>. If that equation is true, the answer is right.'
+    ],
+    bullets: [
+      '27 ÷ 4 = 6 remainder 3, because 4 × 6 = 24 and 27 − 24 = 3.',
+      'The remainder is always SMALLER than the divisor.',
+      'Check: divisor × quotient + remainder = dividend.'
+    ],
+    demo: {
+      prompt: '27 ÷ 4 = ?',
+      explain: '4 × 6 = 24, which is the biggest multiple of 4 that fits in 27. 27 − 24 = 3 is left over. So 27 ÷ 4 = 6 remainder 3.',
+      build: () => '<pre class="align-pre">27 ÷ 4 = 6 R 3\nCheck: 4 × 6 + 3 = 27 ✓</pre>'
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const b = rint(2, 10), q = rint(2, 10), n = b * q;
+      return {
+        promptHTML: '<b>' + n + ' ÷ ' + b + '</b> = ?',
+        inputs: [{ type: 'number', key: 'v', label: 'Answer' }],
+        answer: { v: q },
+        steps: [
+          { title: 'Think multiplication', html: 'Ask: ' + b + ' × ? = ' + n + '.' },
+          { title: 'Use a fact', html: b + ' × ' + q + ' = ' + n + ', so <b>' + n + ' ÷ ' + b + ' = ' + q + '</b>. Check: ' + b + ' × ' + q + ' = ' + n + ' ✓' }
+        ],
+        explain: 'Division facts are multiplication facts backwards.'
+      };
+    }
+    const b = rint(2, 9);
+    let n, q, r;
+    do { n = rint(13, 95); q = Math.floor(n / b); r = n % b; } while (r === 0);
+    if (level === 2) {
+      return {
+        promptHTML: 'Divide: <b>' + n + ' ÷ ' + b + '</b>. Find the quotient <b>and</b> the remainder.',
+        inputs: [
+          { type: 'number', key: 'q', label: 'Quotient' },
+          { type: 'number', key: 'r', label: 'Remainder' }
+        ],
+        answer: { q: q, r: r },
+        steps: [
+          { title: 'Find the biggest multiple', html: 'What is the biggest multiple of ' + b + ' that fits inside ' + n + '? It is ' + b + ' × ' + q + ' = <b>' + (b * q) + '</b>.' },
+          { title: 'Subtract to find the remainder', html: n + ' − ' + (b * q) + ' = <b>' + r + '</b>. Since ' + r + ' < ' + b + ', we stop: the answer is <b>' + q + ' remainder ' + r + '</b>.' },
+          { title: 'Check', html: b + ' × ' + q + ' + ' + r + ' = ' + (b * q + r) + ' = ' + n + ' ✓', viz: V.longDivisionHTML(n, b, q) }
+        ],
+        explain: 'Divide, multiply back, subtract — the leftover is the remainder. Always check.'
+      };
+    }
+    const k = rint(2, 8), per = rint(3, 9), rem = rint(1, k - 1);
+    const nn = k * per + rem;
+    const item = pick(['stickers', 'trading cards', 'crayons']);
+    const name = pick(['Zoe', 'Ben', 'Ivy', 'Max']);
+    return {
+      promptHTML: name + ' has <b>' + nn + '</b> ' + item + ' to share equally among <b>' + k + '</b> friends. How many does each friend get, and how many are left over?',
+      inputs: [
+        { type: 'number', key: 'q', label: 'Each friend gets' },
+        { type: 'number', key: 'r', label: 'Left over' }
+      ],
+      answer: { q: per, r: rem },
+      steps: [
+        { title: 'Share as evenly as possible', html: nn + ' ÷ ' + k + ': the biggest equal share is ' + k + ' × ' + per + ' = <b>' + (k * per) + '</b>.' },
+        { title: 'Find the leftover', html: nn + ' − ' + (k * per) + ' = <b>' + rem + '</b> left over (smaller than ' + k + ' ✓).' },
+        { title: 'The answer', html: 'Each friend gets <b>' + per + '</b> ' + item + 's and <b>' + rem + '</b> are left over. Check: ' + k + ' × ' + per + ' + ' + rem + ' = ' + nn + ' ✓' }
+      ],
+      explain: 'Share as evenly as possible; the leftover is the remainder — always smaller than the number of sharers.'
+    };
+  },
+  concepts: [
+    { q: '27 ÷ 4 = 6 remainder 3. Which check is correct?', options: ['4 × 6 + 3 = 27', '4 × 6 − 3 = 27', '4 + 6 + 3 = 13'], a: 0, why: 'Every division checks out with divisor × quotient + remainder = dividend: 4 × 6 + 3 = 24 + 3 = 27 ✓' },
+    { q: 'If 5 friends share 21 stickers equally, how many are left over?', options: ['1', '2', '0'], a: 0, why: '5 × 4 = 20, which is the biggest multiple of 5 inside 21. 21 − 20 = 1 left over. (Remainder 1 is smaller than 5 ✓)' }
+  ]
+});
+
+topic({
+  id: 'perimarea', grade: 3, name: 'Perimeter & Area', icon: '📐', color: '#f5a623',
+  blurb: 'Measure the distance around a rectangle and the space inside it.',
+  concept: {
+    title: 'Around vs. Inside',
+    body: [
+      '<b>Perimeter</b> is the distance <b>around</b> the outside of a shape — like walking along the fence. For a rectangle: add all four sides, or 2 × (width + length).',
+      '<b>Area</b> is the space <b>inside</b> — how many unit squares fit. For a rectangle: area = width × length.'
+    ],
+    bullets: [
+      'Perimeter = w + h + w + h = 2 × (w + h). Measured in cm (a length).',
+      'Area = w × h. Measured in square cm (a count of squares).',
+      'Perimeter walks the fence; area fills the floor.'
+    ],
+    demo: {
+      prompt: 'A rectangle is 6 cm wide and 4 cm tall. Find its perimeter and area.',
+      explain: 'Perimeter = 6 + 4 + 6 + 4 = 20 cm (walking around). Area = 6 × 4 = 24 square cm (24 unit squares fit inside).',
+      build: () => rectSvg(6, 4, 'area', 'Perimeter = 20 cm · Area = 24 sq cm')
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const w = rint(3, 12), h = rint(3, 12);
+      return {
+        promptHTML: 'Find the <b>perimeter</b> of a rectangle that is <b>' + w + ' cm</b> wide and <b>' + h + ' cm</b> tall.',
+        inputs: [{ type: 'number', key: 'v', label: 'Perimeter (cm)' }],
+        answer: { v: 2 * (w + h) },
+        steps: [
+          { title: 'Picture the rectangle', html: 'Perimeter is the distance around all four sides:', viz: rectSvg(w, h, 'perimeter') },
+          { title: 'Add all four sides', html: w + ' + ' + h + ' + ' + w + ' + ' + h + ' = <b>' + (2 * w + 2 * h) + ' cm</b>.' },
+          { title: 'Shortcut', html: '2 × (' + w + ' + ' + h + ') = 2 × ' + (w + h) + ' = <b>' + (2 * (w + h)) + ' cm</b> ✓' }
+        ],
+        explain: 'Perimeter walks around the outside — add all four sides.'
+      };
+    }
+    if (level === 2) {
+      const w = rint(3, 12), h = rint(3, 12);
+      return {
+        promptHTML: 'Find the <b>area</b> of a rectangle that is <b>' + w + ' cm</b> wide and <b>' + h + ' cm</b> tall.',
+        inputs: [{ type: 'number', key: 'v', label: 'Area (sq cm)' }],
+        answer: { v: w * h },
+        steps: [
+          { title: 'Picture the squares', html: 'Area counts how many 1 cm × 1 cm squares fit inside:', viz: rectSvg(w, h, 'area') },
+          { title: 'Multiply', html: 'Area = width × height = ' + w + ' × ' + h + ' = <b>' + (w * h) + ' square cm</b>.' }
+        ],
+        explain: 'Area fills the inside — width times height gives the number of unit squares.'
+      };
+    }
+    const w = rint(2, 12), h = rint(2, 12), P = 2 * (w + h);
+    return {
+      promptHTML: 'A rectangle has perimeter <b>' + P + ' cm</b> and width <b>' + w + ' cm</b>. What is its <b>length (height)</b>?',
+      inputs: [{ type: 'number', key: 'v', label: 'Length (cm)' }],
+      answer: { v: h },
+      steps: [
+        { title: 'Write the perimeter equation', html: 'Perimeter = w + h + w + h, so <b>' + P + ' = ' + w + ' + h + ' + w + ' + h</b>, which means ' + P + ' = ' + (2 * w) + ' + 2h.' },
+        { title: 'Undo step by step', html: 'Subtract the two widths: ' + P + ' − ' + (2 * w) + ' = <b>' + (P - 2 * w) + '</b>. That is 2 × h.' },
+        { title: 'Divide', html: (P - 2 * w) + ' ÷ 2 = <b>' + h + '</b>. Check: ' + w + ' + ' + h + ' + ' + w + ' + ' + h + ' = ' + P + ' ✓' }
+      ],
+      explain: 'Undo the perimeter formula: subtract both known widths, then halve what is left.'
+    };
+  },
+  concepts: [
+    { q: 'What does perimeter mean?', options: ['The distance around the outside of a shape', 'The space inside a shape', 'Half of the area'], a: 0, why: 'Perimeter walks around the outside (like a fence). Area is the space inside (like the floor).' },
+    { q: 'A rectangle is 6 cm by 4 cm. What is its perimeter?', options: ['20 cm — add all four sides: 6 + 4 + 6 + 4', '24 cm — that is the area', '10 cm — just 6 + 4'], a: 0, why: 'Perimeter adds all four sides: 6 + 4 + 6 + 4 = 20 cm. (24 is the AREA: 6 × 4.)' }
+  ]
+});
+</script>
+<script>
+'use strict';
+/* ================= GRADE 6 ================= */
+
+topic({
+  id: 'order-ops', grade: 6, name: 'Order of Operations (PEMDAS)', icon: '🧮', color: '#f4745c',
+  blurb: 'Know which operation to do first — and why the answer depends on it.',
+  concept: {
+    title: 'PEMDAS: The Order of Operations',
+    body: [
+      'Mathematicians agreed on one order so everyone gets the same answer: <b>P</b>arentheses, <b>E</b>xponents, <b>M</b>ultiply/<b>D</b>ivide (left to right), <b>A</b>dd/<b>S</b>ubtract (left to right).',
+      'Multiplication and division are "stronger" than addition and subtraction — they get done first, even when they appear later in the expression.'
+    ],
+    bullets: [
+      '1) Parentheses first.',
+      '2) Multiply & divide, left to right.',
+      '3) Add & subtract, left to right.',
+      '2 + 3 × 4 = 14, NOT 20 — multiply before adding!'
+    ],
+    demo: {
+      prompt: 'Evaluate 4 + 3 × 5',
+      explain: 'Multiplication first: 3 × 5 = 15. Then 4 + 15 = 19. Adding first would wrongly give 35.',
+      build: () => V.numLine({ min: 0, max: 40, marks: [19, 35], title: 'Order decides: 4 + 3 × 5 = 19, but (4 + 3) × 5 = 35', pointer: 19 })
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const a = rint(2, 20), b = rint(2, 9), c = rint(2, 9);
+      const ans = a + b * c;
+      return {
+        promptHTML: `Evaluate: <b>${a} + ${b} × ${c}</b>`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+        answer: { v: ans },
+        steps: [
+          { title: 'Step 1 — Pick the order', html: 'No parentheses, no exponents. Multiply & divide beat add & subtract, so do <b>' + b + ' × ' + c + '</b> first.' },
+          { title: 'Step 2 — Multiply', html: `${b} × ${c} = <b>${b * c}</b>. The expression becomes ${a} + ${b * c}.` },
+          { title: 'Step 3 — Add', html: `${a} + ${b * c} = <b>${ans}</b>.` },
+          { title: 'Wrong way (for contrast)', html: `If we added first: (${a} + ${b}) × ${c} = ${(a + b) * c} — a different answer! Order matters.` }
+        ],
+        explain: 'PEMDAS: multiplication before addition. The order changes the answer.'
+      };
+    }
+    if (level === 2) {
+      const e = rint(2, 9), q = rint(2, 12), d = e * q;
+      const a = rint(5, 30), b = rint(2, 9), c = rint(2, 9);
+      const expr = `${a} + ${b} × ${c} − ${d} ÷ ${e}`;
+      const ans = a + b * c - q;
+      return {
+        promptHTML: `Evaluate: <b>${expr}</b>`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+        answer: { v: ans },
+        steps: [
+          { title: 'Step 1 — Do all multiplication & division first', html: `Two strong operations: <b>${b} × ${c} = ${b * c}</b> and <b>${d} ÷ ${e} = ${q}</b>.` },
+          { title: 'Step 2 — Rewrite', html: `The expression becomes ${a} + ${b * c} − ${q}.` },
+          { title: 'Step 3 — Add & subtract left to right', html: `${a} + ${b * c} = ${a + b * c}, then ${a + b * c} − ${q} = <b>${ans}</b>.` },
+          { title: 'Answer', html: `<b>${expr} = ${ans}</b>` }
+        ],
+        explain: 'Handle every × and ÷ first (left to right), then every + and − (left to right).'
+      };
+    }
+    // level 3: parentheses
+    const a = rint(3, 15), b = rint(2, 12), c = rint(2, 9), d2 = rint(1, 20);
+    const expr = `(${a} + ${b}) × ${c} − ${d2}`;
+    const ans = (a + b) * c - d2;
+    return {
+      promptHTML: `Evaluate: <b>${expr}</b>`,
+      inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+      answer: { v: ans },
+      steps: [
+        { title: 'Step 1 — Parentheses FIRST', html: `${a} + ${b} = <b>${a + b}</b>. The expression becomes ${a + b} × ${c} − ${d2}.` },
+        { title: 'Step 2 — Multiply next', html: `${a + b} × ${c} = <b>${(a + b) * c}</b>.` },
+        { title: 'Step 3 — Subtract last', html: `${(a + b) * c} − ${d2} = <b>${ans}</b>.` },
+        { title: 'Answer', html: `<b>${expr} = ${ans}</b>` }
+      ],
+      explain: 'Parentheses override everything inside them — they are computed first, then the expression continues with PEMDAS.'
+    };
+  },
+  concepts: [
+    { q: 'What is 6 + 4 × 2?', options: ['20', '14', '12'], a: 1, why: 'Multiply first: 4 × 2 = 8. Then 6 + 8 = 14. (20 would mean adding first — wrong order.)' },
+    { q: 'Which expression equals 21?', options: ['(3 + 4) × 3', '3 + 4 × 3', '3 × 4 + 3 × 2'], a: 0, why: '(3+4)×3 = 7×3 = 21. While 3+4×3 = 15 and 3×4+3×2 = 18.' }
+  ]
+});
+
+topic({
+  id: 'ratios', grade: 6, name: 'Ratios & Unit Rates', icon: '🏷️', color: '#31b06d',
+  blurb: 'Find the price of ONE item or the speed — the unit rate.',
+  concept: {
+    title: 'Ratios & Unit Rates',
+    body: [
+      'A <b>ratio</b> compares two amounts ("3 packs for $12"). A <b>unit rate</b> rescales it so the second amount is ONE ("$4 per pack").',
+      'To find a unit rate, <b>divide</b>: total ÷ number of units. Tape diagrams make it visible: split the total into equal pieces, one per unit.'
+    ],
+    bullets: [
+      'Unit rate = total ÷ how many.',
+      'Unit rates let you compare deals: cheapest per item wins.',
+      'Multiply a unit rate by any amount to find its total.'
+    ],
+    demo: {
+      prompt: '$12 for 3 notebooks — price per notebook?',
+      explain: 'Split $12 into 3 equal parts: each part is $4. Unit rate = $4 per notebook.',
+      build: () => V.tapeDiagram(['$4', '$4', '$4'], 'Total: $12 for 3 notebooks')
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const r = rint(3, 25), u = rint(2, 8);
+      const total = r * u;
+      const kinds = [
+        { a: 'notebooks', b: 'notebook' },
+        { a: 'miles', b: 'mile' },
+        { a: 'candies', b: 'candy' }
+      ];
+      const k = pick(kinds);
+      const isSpeed = k.b === 'mile';
+      return {
+        promptHTML: isSpeed
+          ? `A car drives <b>${total} ${k.a}</b> in <b>${u} hours</b>. What is its speed in ${k.b}s per hour?`
+          : `A pack deal: <b>${u} ${k.a} cost $${total}</b>. What is the price <b>per ${k.b}</b>?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Unit rate' }],
+        answer: { v: r },
+        steps: [
+          { title: 'Step 1 — Write the ratio', html: isSpeed ? `${total} ${k.a} : ${u} hours` : `$${total} : ${u} ${k.a}` },
+          { title: 'Step 2 — Divide to get ONE unit', html: `${total} ÷ ${u} = <b>${r}</b>.${isSpeed ? ` Speed = <b>${r} ${k.b} per hour</b>.` : ` Price = <b>$${r} per ${k.b}</b>.`}`, viz: V.tapeDiagram(Array(u).fill(isSpeed ? `${r} mi` : `$${r}`), `Split ${total} into ${u} equal pieces`) },
+          { title: 'Step 3 — Check', html: `${r} × ${u} = ${total} ✓` },
+          { title: 'Answer', html: `<b>$${r} per ${k.b}</b>${isSpeed ? ` — ${r} mph` : ''}` }
+        ],
+        explain: 'A unit rate always has "per 1" at the end. Divide the total by the number of units.'
+      };
+    }
+    if (level === 2) {
+      const r = rint(3, 15), u = rint(2, 12);
+      const total = r * u;
+      return {
+        promptHTML: `A notebook costs <b>$${r}</b>. What do <b>${u}</b> notebooks cost?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Total cost ($)' }],
+        answer: { v: total },
+        steps: [
+          { title: 'Step 1 — Use the unit rate', html: `Each notebook = $${r}.` },
+          { title: 'Step 2 — Multiply by the amount', html: `$${r} × ${u} = <b>$${total}</b>.`, viz: V.tapeDiagram(Array(u).fill(`$${r}`), `${u} notebooks at $${r} each`) },
+          { title: 'Answer', html: `<b>$${total}</b>` }
+        ],
+        explain: 'Going from unit rate to total: multiply. Going from total to unit rate: divide.'
+      };
+    }
+    // level 3: compare two deals
+    const r1 = rint(3, 12), u1 = rint(2, 6);
+    let r2 = rint(3, 12), u2 = rint(2, 6);
+    let guard = 0;
+    while (r2 === r1 && guard++ < 10) r2 = rint(3, 12);
+    const t1 = r1 * u1, t2 = r2 * u2;
+    const ansIdx = r1 < r2 ? 0 : r2 < r1 ? 1 : 2;
+    const options = [`Store A ($${t1} for ${u1})`, `Store B ($${t2} for ${u2})`, 'Same price per item'];
+    return {
+      promptHTML: `Store A sells <b>${u1} granola bars for $${t1}</b>. Store B sells <b>${u2} for $${t2}</b>. Which store has the cheaper price <b>per bar</b>?`,
+      inputs: [{ type: 'choice', key: 'c', label: 'Pick the better deal', options }],
+      answer: { c: ansIdx },
+      steps: [
+        { title: 'Step 1 — Find each unit rate', html: `Store A: $${t1} ÷ ${u1} = <b>$${r1} per bar</b>. Store B: $${t2} ÷ ${u2} = <b>$${r2} per bar</b>.`, viz: V.tapeDiagram([`$${r1}`], 'Store A unit rate') },
+        { title: 'Step 2 — Compare', html: r1 === r2 ? `Both are $${r1} per bar — <b>the same</b>.` : `$${Math.min(r1, r2)} per bar is cheaper — that is <b>Store ${r1 < r2 ? 'A' : 'B'}</b>.` },
+        { title: 'Answer', html: ansIdx === 2 ? `<b>Same price per bar ($${r1})</b>` : `<b>${options[ansIdx]}</b> is the better deal.` }
+      ],
+      explain: 'Total prices can trick you — always compare UNIT rates (price per one item).'
+    };
+  },
+  concepts: [
+    { q: 'Why do we divide to find a unit rate?', options: ['To spread the total equally so each single unit gets its share', 'Because division is always faster', 'To make the number bigger'], a: 0, why: 'A unit rate means "per 1". Dividing total ÷ units splits the total into equal pieces — one piece per unit.' },
+    { q: '5 pencils cost $10, 8 pencils cost $16. Which is cheaper per pencil?', options: ['The 5-pack', 'The 8-pack', 'Same: $2 each'], a: 2, why: '10 ÷ 5 = $2 and 16 ÷ 8 = $2. Same unit rate — bigger pack is not automatically cheaper.' }
+  ]
+});
+
+topic({
+  id: 'percent', grade: 6, name: 'Percent of a Number', icon: '💯', color: '#f5a623',
+  blurb: 'Percent means "per 100" — turn it into a decimal or fraction, then multiply.',
+  concept: {
+    title: 'Percents',
+    body: [
+      '<b>Percent</b> literally means "per 100". 25% = 25/100 = 0.25. Finding "25% of 80" means multiplying: 0.25 × 80.',
+      'Friendly percents have friendly fractions: 50% = 1/2, 25% = 1/4, 10% = 1/10, 1% = 1/100. Use them for fast mental math.'
+    ],
+    bullets: [
+      'percent → decimal: divide by 100 (move the point 2 places left).',
+      '"of" means multiply.',
+      '10% of a number = move the decimal one place left.'
+    ],
+    demo: {
+      prompt: 'What is 50% of 60?',
+      explain: '50% = 1/2. Half of 60 is 30. The grid shows half the 100-square shaded.',
+      build: () => V.hundredGrid(50)
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const p = pick([10, 20, 25, 50]);
+      const N = rint(2, 20) * (p === 25 ? 4 : p === 20 ? 5 : 10);
+      const ans = N * p / 100;
+      return {
+        promptHTML: `What is <b>${p}% of ${N}</b>?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer', tol: 0.0001 }],
+        answer: { v: ans },
+        steps: [
+          { title: 'Step 1 — Percent means per 100', html: `${p}% = ${p}/100${p === 50 ? ' = 1/2' : p === 25 ? ' = 1/4' : p === 20 ? ' = 1/5' : ' = 1/10'}.` },
+          { title: 'Step 2 — "Of" means multiply', html: `${p}/100 × ${N} = ${N * p}/100 = <b>${ans}</b>.${p === 50 ? ` Faster: half of ${N} = ${N / 2}.` : p === 25 ? ` Faster: a quarter of ${N} = ${N} ÷ 4 = ${N / 4}.` : p === 20 ? ` Faster: ${N} ÷ 5 = ${N / 5}.` : ` Faster: 10% of ${N} moves the decimal: ${N / 10}.`}`, viz: V.hundredGrid(p) },
+          { title: 'Answer', html: `<b>${p}% of ${N} = ${ans}</b>` }
+        ],
+        explain: 'Convert the percent to a fraction or decimal, then multiply — "of" always means multiply.'
+      };
+    }
+    if (level === 2) {
+      const p = pick([5, 15, 35, 45, 60, 75, 80]);
+      const N = rint(4, 60) * 10;
+      const ans = p * N / 100;
+      const dec = p / 100;
+      return {
+        promptHTML: `What is <b>${p}% of ${N}</b>?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer', tol: 0.0001 }],
+        answer: { v: ans },
+        steps: [
+          { title: 'Step 1 — Convert percent to decimal', html: `${p}% = ${p}/100 = <b>${dec}</b> (move the decimal point two places left).` },
+          { title: 'Step 2 — Multiply', html: `${dec} × ${N} = <b>${ans}</b>.` },
+          { title: 'Mental-math shortcut', html: `10% of ${N} = ${N / 10}. Build ${p}% up from there — or simply multiply ${dec} × ${N} = <b>${ans}</b>.` },
+          { title: 'Answer', html: `<b>${p}% of ${N} = ${ans}</b>` }
+        ],
+        explain: 'Any percent: divide by 100 to get a decimal, then multiply. The decimal point moves two places left.'
+      };
+    }
+    // level 3: reverse — part is p% of unknown whole
+    const p = pick([20, 25, 50]);
+    const whole = rint(4, 40) * (p === 25 ? 4 : 2);
+    const part = p * whole / 100;
+    return {
+      promptHTML: `<b>${part}</b> is <b>${p}%</b> of what number?`,
+      inputs: [{ type: 'number', key: 'v', label: 'The whole number', tol: 0.0001 }],
+      answer: { v: whole },
+      steps: [
+        { title: 'Step 1 — Write it as an equation', html: `${p}% × ? = ${part} ⇒ ${p / 100} × ? = ${part}.` },
+        { title: 'Step 2 — Undo the multiplication (divide)', html: `? = ${part} ÷ ${p / 100} = ${part} × ${100 / p} = <b>${whole}</b>.` },
+        { title: 'Step 3 — Check', html: `${p}% of ${whole} = ${p / 100} × ${whole} = ${part} ✓` },
+        { title: 'Answer', html: `<b>${whole}</b>` }
+      ],
+      explain: 'When the whole is unknown, set up (percent) × (whole) = part and divide to undo.'
+    };
+  },
+  concepts: [
+    { q: 'What does 30% mean?', options: ['30 parts out of 100', '30 out of 10', '3 parts out of 100'], a: 0, why: 'Percent = per 100. 30% = 30/100 = 0.3.' },
+    { q: 'Quick mental math: what is 10% of 240?', options: ['24', '2.4', '2400'], a: 0, why: '10% means divide by 10 — move the decimal point one place left: 240 → 24.' }
+  ]
+});
+
+topic({
+  id: 'equations', grade: 6, name: 'One & Two-Step Equations', icon: '⚖️', color: '#7a68f0',
+  blurb: 'Solve for x by keeping a balance scale even.',
+  concept: {
+    title: 'Equations are Balance Scales',
+    body: [
+      'An equation is like a <b>balance scale</b>: whatever is on the left weighs the same as the right. To solve, undo operations one at a time — and whatever you do to one side, do to the <b>other side</b>.',
+      'The goal is always: <b>x alone on one side</b>. Use inverse operations: undo + with −, undo × with ÷.'
+    ],
+    bullets: [
+      'Balance rule: do the SAME thing to both sides.',
+      'Undo addition with subtraction; undo multiplication with division.',
+      'Two-step equations: undo +/− first, then ×/÷.',
+      'Check your answer by plugging it back in.'
+    ],
+    demo: {
+      prompt: 'Solve x + 5 = 12',
+      explain: 'Subtract 5 from both sides: x = 7. Check: 7 + 5 = 12 ✓',
+      build: () => V.balance('x + 5', '12', 'Subtract 5 from BOTH sides to keep the scale balanced')
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const x = rint(3, 25);
+      const form = rint(0, 2);
+      let lhs, rhs, ansText, steps;
+      if (form === 0) {
+        const a = rint(2, 20);
+        lhs = `x + ${a}`; rhs = `${x + a}`;
+        steps = [
+          { title: 'Step 1 — Identify what touches x', html: `<b>+ ${a}</b> is added to x. Its inverse is subtraction.` },
+          { title: 'Step 2 — Subtract from both sides', html: `x + ${a} − ${a} = ${x + a} − ${a} ⇒ <b>x = ${x}</b>.`, viz: V.balance(`x + ${a}`, `${x + a}`, `Subtract ${a} from both sides`) },
+          { title: 'Step 3 — Check', html: `${x} + ${a} = ${x + a} ✓` }
+        ];
+      } else if (form === 1) {
+        const a = rint(2, 20);
+        lhs = `x − ${a}`; rhs = `${x - a}`;
+        steps = [
+          { title: 'Step 1 — Identify', html: `<b>− ${a}</b> is subtracted from x. Its inverse is addition.` },
+          { title: 'Step 2 — Add to both sides', html: `x − ${a} + ${a} = ${x - a} + ${a} ⇒ <b>x = ${x}</b>.`, viz: V.balance(`x − ${a}`, `${x - a}`, `Add ${a} to both sides`) },
+          { title: 'Step 3 — Check', html: `${x} − ${a} = ${x - a} ✓` }
+        ];
+      } else {
+        const a = rint(2, 9);
+        lhs = `${a}x`; rhs = `${a * x}`;
+        steps = [
+          { title: 'Step 1 — Identify', html: `x is <b>multiplied by ${a}</b>. Its inverse is division.` },
+          { title: 'Step 2 — Divide both sides', html: `${a}x ÷ ${a} = ${a * x} ÷ ${a} ⇒ <b>x = ${x}</b>.`, viz: V.balance(`${a}x`, `${a * x}`, `Divide both sides by ${a}`) },
+          { title: 'Step 3 — Check', html: `${a} × ${x} = ${a * x} ✓` }
+        ];
+      }
+      steps.push({ title: 'Answer', html: `<b>x = ${x}</b>` });
+      return {
+        promptHTML: `Solve for <b>x</b>:&nbsp; <b>${lhs} = ${rhs}</b>`,
+        inputs: [{ type: 'number', key: 'v', label: 'x =' }],
+        answer: { v: x },
+        steps,
+        explain: 'One step: use the inverse operation on both sides to free x.'
+      };
+    }
+    const a = rint(2, 9);
+    if (level === 2) {
+      const x = rint(2, 12);
+      const b = rint(3, 25);
+      const c = a * x + b;
+      return {
+        promptHTML: `Solve for <b>x</b>:&nbsp; <b>${a}x + ${b} = ${c}</b>`,
+        inputs: [{ type: 'number', key: 'v', label: 'x =' }],
+        answer: { v: x },
+        steps: [
+          { title: 'Step 1 — Undo the addition first', html: `Subtract <b>${b}</b> from both sides: ${a}x + ${b} − ${b} = ${c} − ${b} ⇒ <b>${a}x = ${c - b}</b>.`, viz: V.balance(`${a}x + ${b}`, `${c}`, `Step 1: subtract ${b} from both sides`) },
+          { title: 'Step 2 — Undo the multiplication', html: `Divide both sides by ${a}: ${a}x ÷ ${a} = ${c - b} ÷ ${a} ⇒ <b>x = ${x}</b>.` },
+          { title: 'Step 3 — Check', html: `${a} × ${x} + ${b} = ${a * x + b} ✓` },
+          { title: 'Answer', html: `<b>x = ${x}</b>` }
+        ],
+        explain: 'Two-step order: undo +/− first, then undo ×/÷. Same operation on both sides keeps the balance.'
+      };
+    }
+    // level 3: variables on both sides
+    const x = rint(1, 10);
+    const aa = rint(4, 9), cc = rint(1, aa - 1);
+    const b = rint(2, 15);
+    const d = (aa - cc) * x + b;
+    return {
+      promptHTML: `Solve for <b>x</b>:&nbsp; <b>${aa}x + ${b} = ${cc}x + ${d}</b>`,
+      inputs: [{ type: 'number', key: 'v', label: 'x =' }],
+      answer: { v: x },
+      steps: [
+        { title: 'Step 1 — Get x-terms on one side', html: `Subtract <b>${cc}x</b> from both sides: ${aa}x − ${cc}x + ${b} = ${d} ⇒ <b>${aa - cc}x + ${b} = ${d}</b>.` },
+        { title: 'Step 2 — Undo the addition', html: `Subtract ${b}: ${aa - cc}x = ${d - b}.` },
+        { title: 'Step 3 — Undo the multiplication', html: `Divide by ${aa - cc}: x = ${d - b} ÷ ${aa - cc} = <b>${x}</b>.` },
+        { title: 'Step 4 — Check', html: `Left: ${aa}×${x} + ${b} = ${aa * x + b}. Right: ${cc}×${x} + ${d} = ${cc * x + d}. Equal ✓` },
+        { title: 'Answer', html: `<b>x = ${x}</b>` }
+      ],
+      explain: 'With variables on both sides, first move the smaller x-term across (subtract it from both sides), then solve normally.'
+    };
+  },
+  concepts: [
+    { q: 'To solve x − 8 = 15, what do you do to BOTH sides?', options: ['Subtract 8', 'Add 8', 'Multiply by 8'], a: 1, why: 'The inverse of −8 is +8. Adding 8 to both sides gives x = 23. Check: 23 − 8 = 15 ✓' },
+    { q: 'Why must you do the same thing to both sides of an equation?', options: ['To keep the two sides equal — like keeping a balance scale level', 'Because teachers check it', 'It makes the numbers bigger'], a: 0, why: 'An equation is a balanced scale. If you change only one side, it tips. Same change to both sides keeps it balanced.' }
+  ]
+});
+
+topic({
+  id: 'integers', grade: 6, name: 'Adding & Subtracting Integers', icon: '➕', color: '#0e9e9e',
+  blurb: 'Positive and negative numbers on a number line — arrows show the way.',
+  concept: {
+    title: 'Integers on a Number Line',
+    body: [
+      'Positive numbers push you <b>right</b> on the number line; negative numbers push you <b>left</b>. Adding means moving forward; subtracting means moving back.',
+      'Subtracting a negative is the same as <b>adding</b>: 7 − (−3) = 7 + 3 = 10. Two negatives cancel out.'
+    ],
+    bullets: [
+      'Add a positive → move RIGHT.',
+      'Add a negative → move LEFT.',
+      'Minus a negative → move RIGHT (double negative = add).',
+      'Same signs when adding? Keep the sign, add sizes. Different signs? Subtract sizes, keep the bigger sign.'
+    ],
+    demo: {
+      prompt: '−4 + 7',
+      explain: 'Start at −4, move 7 to the right: −4 → −3 → … → 3. Answer: 3.',
+      build: () => V.numLine({ min: -6, max: 9, marks: [-4, 3], pointer: -4, pointerLabel: 'start at −4', distances: [{ from: -4, to: 3, label: 'move +7' }], title: '−4 + 7 = 3' })
+    }
+  },
+  gen(level) {
+    if (level === 1) {
+      const a = rint(2, 15), b = rint(2, 15);
+      const neg = Math.random() < 0.5;
+      const A = neg ? -a : a, B = neg ? -b : b;
+      const res = A + B;
+      const sign = neg ? '−' : '+';
+      return {
+        promptHTML: `<b>(${A}) + (${B})</b> = ?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+        answer: { v: res },
+        steps: [
+          { title: 'Step 1 — Same signs', html: `Both numbers are <b>${neg ? 'negative' : 'positive'}</b>.` },
+          { title: 'Step 2 — Add the sizes, keep the sign', html: `${a} + ${b} = ${a + b}, and the shared sign is <b>${neg ? 'negative' : 'positive'}</b> ⇒ <b>${res}</b>.` },
+          { title: 'Step — See it on the number line', html: neg ? `Start at −${a} and move ${b} more to the LEFT.` : `Start at ${a} and move ${b} to the RIGHT.`, viz: V.numLine({ min: Math.min(A, res) - 2, max: Math.max(A, res) + 2, marks: [A, res], pointer: A, pointerLabel: `start ${A}`, distances: [{ from: A, to: res, label: `move ${B}` }] }) }
+        ],
+        explain: 'Same signs: add the amounts, keep the sign. On the number line, negative moves left, positive moves right.'
+      };
+    }
+    if (level === 2) {
+      const flip = Math.random() < 0.5;
+      let A, B, res;
+      if (flip) { // subtracting a negative
+        const a = rint(2, 15), b = rint(2, 12);
+        A = a; B = -b; res = a + b;
+        return {
+          promptHTML: `<b>${a} − (${-b})</b> = ?`,
+          inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+          answer: { v: res },
+          steps: [
+            { title: 'Step 1 — Double negative becomes plus', html: `Subtracting −${b} is the same as <b>adding +${b}</b>: ${a} − (−${b}) = ${a} + ${b}.` },
+            { title: 'Step 2 — Add', html: `${a} + ${b} = <b>${res}</b>.` },
+            { title: 'Step — Number line', html: `Start at ${a}, move ${b} to the RIGHT.`, viz: V.numLine({ min: Math.min(A, res) - 2, max: Math.max(A, res) + 2, marks: [A, res], pointer: A, pointerLabel: `start ${A}`, distances: [{ from: A, to: res, label: `+${b}` }] }) }
+          ],
+          explain: 'Two negatives cancel: minus a negative = plus. It moves you RIGHT.'
+        };
+      }
+      // adding a negative / subtracting a positive across zero
+      const a = rint(3, 18), b = rint(2, a + 5);
+      A = a; B = -b; res = a - b;
+      return {
+        promptHTML: `<b>${a} + (${-b})</b> = ?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Your answer' }],
+        answer: { v: res },
+        steps: [
+          { title: 'Step 1 — Different signs', html: `One positive (${a}), one negative (−${b}). Subtract the sizes: ${a} − ${b} = ${Math.abs(res)}, and keep the sign of the <b>bigger</b> number (${Math.abs(a) >= Math.abs(b) ? 'positive' : 'negative'}).` },
+          { title: 'Step 2 — Result', html: `Answer: <b>${res}</b>.` },
+          { title: 'Step — Number line', html: `Start at ${a} and move ${b} to the LEFT.`, viz: V.numLine({ min: Math.min(A, res) - 2, max: Math.max(A, res) + 2, marks: [A, res], pointer: A, pointerLabel: `start ${A}`, distances: [{ from: A, to: res, label: `move −${b}` }] }) }
+        ],
+        explain: 'Different signs: subtract sizes, keep the sign of the number with the bigger size.'
+      };
+    }
+    // level 3: word problem with integers
+    const temp0 = rint(-5, 10);
+    const drop = rint(3, 15);
+    const rise = rint(1, drop - 1);
+    const finalT = temp0 - drop + rise;
+    return {
+      promptHTML: `The temperature was <b>${temp0}°F</b> at noon. It dropped <b>${drop}°</b> by midnight, then rose <b>${rise}°</b> before dawn. What was the temperature before dawn?`,
+      inputs: [{ type: 'number', key: 'v', label: 'Temperature (°F)' }],
+      answer: { v: finalT },
+      steps: [
+        { title: 'Step 1 — Translate words to math', html: `Start ${temp0}, a drop of ${drop} means <b>+ ${-drop}</b> (or − ${drop}), a rise of ${rise} means <b>+ ${rise}</b>.` },
+        { title: 'Step 2 — Compute', html: `${temp0} − ${drop} = ${temp0 - drop}, then ${temp0 - drop} + ${rise} = <b>${finalT}</b>.` },
+        { title: 'Step 3 — Number line', html: `Move LEFT ${drop}, then RIGHT ${rise}.`, viz: V.numLine({ min: Math.min(temp0, finalT, temp0 - drop) - 3, max: Math.max(temp0, finalT) + 3, marks: [temp0, temp0 - drop, finalT], pointer: temp0, pointerLabel: 'noon', distances: [{ from: temp0, to: temp0 - drop, label: `−${drop}` }, { from: temp0 - drop, to: finalT, label: `+${rise}` }] }) },
+        { title: 'Answer', html: `<b>${finalT}°F</b>` }
+      ],
+      explain: 'Word problems: "dropped" = add a negative, "rose" = add a positive. Then walk the number line.'
+    };
+  },
+  concepts: [
+    { q: 'What is 6 − (−4)?', options: ['2', '10', '−10'], a: 1, why: 'Minus a negative = plus: 6 − (−4) = 6 + 4 = 10. It moves RIGHT on the number line.' },
+    { q: 'What is (−8) + 3?', options: ['−5', '5', '−11'], a: 0, why: 'Different signs: subtract sizes (8 − 3 = 5) and keep the sign of the bigger one (negative) ⇒ −5.' }
+  ]
+});
+
+topic({
+  id: 'triangle-area', grade: 6, name: 'Area of Triangles', icon: '🔺', color: '#f4745c',
+  blurb: 'A triangle is half of its rectangle — that is where the ½ comes from.',
+  concept: {
+    title: 'Area of a Triangle',
+    body: [
+      'Every triangle fits inside a rectangle with the <b>same base and height</b> — and takes up exactly <b>half</b> of it. That is why the formula is <b>Area = ½ × base × height</b>.',
+      'The height must be the <b>perpendicular</b> height: the straight-up distance from the base to the top corner, not a slanted side.'
+    ],
+    bullets: [
+      'Area = ½ × b × h.',
+      'Height is perpendicular to the base — always 90°.',
+      'Double a triangle = one rectangle: divide by 2 at the end.'
+    ],
+    demo: {
+      prompt: 'Base 6, height 4 — find the area',
+      explain: 'The rectangle would be 6 × 4 = 24. The triangle is half: 24 ÷ 2 = 12 square units.',
+      build: () => V.triangleGrid(6, 4)
+    }
+  },
+  gen(level) {
+    let b, h;
+    if (level === 1) { b = rint(4, 12); h = rint(3, 10); if ((b * h) % 2 !== 0) h += 1; }
+    else { b = rint(5, 16); h = rint(4, 14); }
+    if (level === 3) {
+      // reverse: given area and height, find base
+      const area = b * h / 2;
+      return {
+        promptHTML: `A triangle has area <b>${area}</b> square cm and height <b>${h}</b> cm. What is its <b>base</b>?`,
+        inputs: [{ type: 'number', key: 'v', label: 'Base (cm)', tol: 0.0001 }],
+        answer: { v: b },
+        steps: [
+          { title: 'Step 1 — Write the formula', html: `Area = ½ × b × h ⇒ ${area} = ½ × b × ${h}.` },
+          { title: 'Step 2 — Undo the ½ (multiply by 2)', html: `b × h = ${area} × 2 = <b>${area * 2}</b>.` },
+          { title: 'Step 3 — Undo the × h (divide)', html: `b = ${area * 2} ÷ ${h} = <b>${b}</b>. Check: ½ × ${b} × ${h} = ${area} ✓` },
+          { title: 'Answer', html: `<b>Base = ${b} cm</b>` }
+        ],
+        explain: 'Working backwards: double the area to get the rectangle, then divide by the known dimension.'
+      };
+    }
+    const area = b * h / 2;
+    const whole = (b * h) % 2 === 0;
+    return {
+      promptHTML: `Find the area of a triangle with base <b>${b}</b> cm and height <b>${h}</b> cm.`,
+      inputs: [{ type: 'number', key: 'v', label: 'Area (square cm)', tol: 0.0001 }],
+      answer: { v: area },
+      steps: [
+        { title: 'Step 1 — Rectangle first', html: `A rectangle with the same base and height would have area ${b} × ${h} = <b>${b * h}</b> square cm.` },
+        { title: 'Step 2 — Triangle is HALF', html: `Area = ½ × ${b} × ${h} = ${b * h} ÷ 2 = <b>${area}</b> square cm.`, viz: V.triangleGrid(b, h) },
+        { title: 'Step 3 — Check', html: `½ × ${b} × ${h} = ${area} ✓${whole ? '' : ' (A .5 answer is normal when b × h is odd.)'}` },
+        { title: 'Answer', html: `<b>${area} square cm</b>` }
+      ],
+      explain: 'Area = ½ × base × height. The height must be perpendicular to the base.'
+    };
+  },
+  concepts: [
+    { q: 'Why is there a ½ in the triangle area formula?', options: ['Because a triangle fills exactly half of its base × height rectangle', 'Because triangles are smaller than rectangles', 'It is just a rule with no reason'], a: 0, why: 'Two identical triangles can always be put together to form a rectangle with the same base and height — so one triangle is half.' },
+    { q: 'A triangle has base 8 cm and height 5 cm. What is its area?', options: ['40 cm²', '20 cm²', '13 cm²'], a: 1, why: '½ × 8 × 5 = 20 cm². (40 would be the full rectangle — don\'t forget to halve!)' }
+  ]
+});
+</script>
+<script>
+'use strict';
+/* ================= MathSpark app ================= */
+window.__errs = [];
+window.addEventListener('error', e => window.__errs.push(String(e.message)));
+
+/* ---------- persistent state ---------- */
+const STORE = 'mathspark_v1';
+const DEFAULTS = {
+  xp: 0, todayXp: 0, todayDate: '', streak: 0, lastDay: '',
+  goals: { xp: 60 },
+  settings: { sound: true, noise: false, focusMin: 15 },
+  topics: {},
+  log: [],
+  review: []
+};
+let S = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
+    const s = JSON.parse(raw);
+    return Object.assign({}, DEFAULTS, s, {
+      goals: Object.assign({}, DEFAULTS.goals, s.goals || {}),
+      settings: Object.assign({}, DEFAULTS.settings, s.settings || {}),
+      review: Array.isArray(s.review) ? s.review : []
+    });
+  } catch (e) { return JSON.parse(JSON.stringify(DEFAULTS)); }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+function topicState(id) {
+  if (!S.topics[id]) S.topics[id] = { level: 1, correct: 0, wrong: 0, fuCorrect: 0, fuWrong: 0 };
+  return S.topics[id];
+}
+function todayStr() { return new Date().toDateString(); }
+function ensureDay() {
+  const t = todayStr();
+  if (S.lastDay === t) return;
+  if (S.lastDay) {
+    const diff = Math.round((new Date(t) - new Date(S.lastDay)) / 86400000);
+    S.streak = diff === 1 ? (S.streak || 0) + 1 : 1;
+  } else S.streak = 1;
+  S.lastDay = t; S.todayXp = 0; save();
+}
+function addXP(n) { ensureDay(); S.xp += n; S.todayXp += n; save(); renderHeader(); }
+function logResult(topicId, ok) {
+  S.log.push({ d: todayStr(), t: Date.now(), topic: topicId, ok });
+  if (S.log.length > 60) S.log = S.log.slice(-60);
+  save();
+}
+
+/* ---------- spaced repetition: missed problems come back ---------- */
+function dueReviews() { return (S.review || []).filter(r => r.dueAt <= Date.now()); }
+function captureMiss() {
+  if (!P || !P.problem || !P.topic) return;
+  const snap = {
+    topic: P.topic.id, level: P.level,
+    promptHTML: P.problem.promptHTML, inputs: P.problem.inputs,
+    answer: P.problem.answer, steps: P.problem.steps, explain: P.problem.explain,
+    missedAt: Date.now(), dueAt: Date.now(), reps: 0
+  };
+  S.review = S.review || [];
+  const ex = S.review.findIndex(r => r.topic === snap.topic && r.level === snap.level);
+  if (ex >= 0) S.review[ex] = snap; else S.review.push(snap);
+  if (S.review.length > 30) S.review = S.review.slice(-30);
+  save();
+}
+function dropSnap(snap) {
+  S.review = (S.review || []).filter(r => !(r.topic === snap.topic && r.level === snap.level && r.missedAt === snap.missedAt));
+  save();
+}
+
+/* ---------- audio ---------- */
+const AudioFX = {
+  ctx: null,
+  ensure() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(freq, t0, dur, gain = 0.07, type = 'sine') {
+    const ctx = this.ensure();
+    if (!ctx || !S.settings.sound) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(gain, ctx.currentTime + t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t0 + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + dur + 0.05);
+  },
+  correct() { this.tone(660, 0, 0.14); this.tone(880, 0.12, 0.2); },
+  wrong() { this.tone(200, 0, 0.25, 0.05); },
+  click() { this.tone(520, 0, 0.05, 0.035); }
+};
+let noiseNode = null;
+function setNoise(on) {
+  S.settings.noise = !!on; save();
+  const ctx = AudioFX.ensure();
+  if (!ctx) return;
+  if (on && !noiseNode) {
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; data[i] = last * 3.5; }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 420;
+    const g = ctx.createGain(); g.gain.value = 0.045;
+    src.connect(filt); filt.connect(g); g.connect(ctx.destination);
+    src.start();
+    noiseNode = src;
+  } else if (!on && noiseNode) {
+    try { noiseNode.stop(); } catch (e) {}
+    noiseNode = null;
+  }
+}
+
+/* ---------- tiny DOM helpers ---------- */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function h(html) { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('#screen-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function speak(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    const t = String(text)
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/[^\w\s.,?!()\/+\-=]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!t) return;
+    const u = new SpeechSynthesisUtterance(t);
+    u.rate = 0.95;
+    u.pitch = 1.1;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch (e) { /* TTS unavailable */ }
+}
+function renderHeader() {
+  $('#xpVal').textContent = S.xp;
+  $('#streakVal').textContent = S.streak || 0;
+}
+function openModal(html) { $('#modal').innerHTML = html; $('#modalBackdrop').classList.add('show'); }
+function closeModal() { $('#modalBackdrop').classList.remove('show'); }
+
+/* ---------- home ---------- */
+let gradeFilter = 'all';
+function masteryPct(id) {
+  const ts = topicState(id);
+  return Math.min(100, (ts.level - 1) * 30 + Math.min(ts.correct, 3) * 5 + (ts.fuCorrect > 0 ? 15 : 0));
+}
+function starsFor(id) { const l = topicState(id).level; return '★'.repeat(l) + '☆'.repeat(3 - l); }
+function recommendedTopic() {
+  const scored = TOPICS.map(t => {
+    const ts = topicState(t.id);
+    return { t, score: ts.level * 100 + (ts.correct + ts.wrong) };
+  }).sort((a, b) => a.score - b.score || a.t.grade - b.t.grade);
+  return scored[0].t;
+}
+/* ---------- daily printable practice ---------- */
+const GRADE_LABEL = g => g === 0 ? 'Kindergarten' : 'Grade ' + g;
+function mulberry(seed) {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return function () {
+    h += 0x6D2B79F5;
+    let t = h;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function withRng(rng, fn) {
+  const old = Math.random;
+  Math.random = rng;
+  try { return fn(); } finally { Math.random = old; }
+}
+function fmtAnsKey(pr) {
+  return pr.inputs.map(inp => fmtAnswerVal(inp, pr.answer[inp.key])).join(', ');
+}
+function openDailyModal() {
+  AudioFX.click();
+  openModal(`
+    <h3>📄 Daily Practice Sheet</h3>
+    <p class="muted" style="font-size:14px">A fresh printable worksheet every day — new problems each morning, with an answer key for grown-ups. Pick a grade:</p>
+    <div class="mrow"><span>Grade</span>
+      <select id="dGrade">
+        <option value="0">Kindergarten</option>
+        <option value="1" selected>Grade 1</option>
+        <option value="2">Grade 2</option>
+        <option value="3">Grade 3</option>
+        <option value="4">Grade 4</option>
+        <option value="5">Grade 5</option>
+        <option value="6">Grade 6</option>
+      </select>
+    </div>
+    <div class="mactions">
+      <button class="btn ghost" id="dCancel">Cancel</button>
+      <button class="btn" id="dGo" style="background:var(--violet)">Make my sheet</button>
+    </div>
+  `);
+  $('#dCancel').onclick = closeModal;
+  $('#dGo').onclick = () => { closeModal(); buildDailySheet(Number($('#dGrade').value)); };
+}
+function buildDailySheet(grade) {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const rng = mulberry(now.toISOString().slice(0, 10) + '|g' + grade);
+  const pool = TOPICS.filter(t => t.grade === grade);
+  if (!pool.length) return;
+  const count = grade === 0 ? 8 : 12;
+  const problems = [];
+  for (let i = 0; i < count; i++) {
+    const t = pool[i % pool.length];
+    const lvl = 1 + Math.floor(rng() * 3);
+    const pr = withRng(rng, () => t.gen(lvl));
+    problems.push({ t, lvl, pr });
+  }
+  for (let i = problems.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = problems[i]; problems[i] = problems[j]; problems[j] = tmp;
+  }
+  renderDaily(grade, dateStr, problems);
+}
+function renderDaily(grade, dateStr, problems) {
+  const el = $('#screen-daily');
+  const items = problems.map((p, i) => `
+    <div class="wp-item">
+      <div class="wp-num">${i + 1}.</div>
+      <div class="wp-q">${p.pr.promptHTML}</div>
+      <div class="wp-blank"></div>
+    </div>`).join('');
+  const key = problems.map((p, i) => `<span><b>${i + 1}.</b> ${fmtAnsKey(p.pr)}</span>`).join('');
+  el.innerHTML = `
+    <div class="backrow"><button class="btn ghost" id="dBack">← Back home</button></div>
+    <div class="wp-sheet card">
+      <div class="wp-head">
+        <div class="wp-title">✨ MathSpark Daily Practice — ${GRADE_LABEL(grade)}</div>
+        <div class="wp-date">${dateStr}</div>
+      </div>
+      <div class="wp-names">Name: ______________________________&nbsp;&nbsp;&nbsp;Date: ______________</div>
+      <div class="wp-items">${items}</div>
+      <div class="wp-footer">Do your best — then check the answer key below! Made with ❤️ by MathSpark.</div>
+      <div class="wp-key" id="wpKey"><b>Answer key (for grown-ups):</b> ${key}</div>
+    </div>
+    <div class="wp-actions">
+      <label style="font-size:14px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="wpKeyToggle" checked> Show answer key when printing</label>
+      <button class="btn" id="dPrint" style="background:var(--violet)">🖨️ Print this sheet</button>
+    </div>
+  `;
+  $('#dBack').onclick = () => { AudioFX.click(); renderHome(); showScreen('home'); };
+  $('#dPrint').onclick = () => { AudioFX.click(); window.print(); };
+  $('#wpKeyToggle').onchange = e => { $('#wpKey').classList.toggle('hidden', !e.target.checked); };
+  showScreen('daily');
+}
+
+function renderHome() {
+  ensureDay();
+  const el = $('#screen-home');
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const goal = S.goals.xp;
+  const pct = Math.min(1, goal ? S.todayXp / goal : 0);
+  const circ = 2 * Math.PI * 34;
+  const rec = recommendedTopic();
+  const due = dueReviews();
+  const reviewHtml = due.length ? `
+    <div class="card" style="border-left:5px solid var(--amber);display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><b>🔁 Review time!</b> <span class="muted">${due.length} problem${due.length > 1 ? 's' : ''} you missed earlier ${due.length > 1 ? 'are' : 'is'} waiting for a quick retry.</span></div>
+      <button class="btn amber" id="qsReview">Start review</button>
+    </div>` : '';
+  el.innerHTML = `
+    <h1 class="title">${greet}! Ready to spark some math? ✨</h1>
+    <p class="subtitle">Pick a topic below, or jump straight into a focus session.</p>
+    <div class="home-top">
+      <div class="goal-card">
+        <div class="ring">
+          <svg width="84" height="84" viewBox="0 0 84 84">
+            <circle cx="42" cy="42" r="34" fill="none" stroke="var(--line)" stroke-width="8"/>
+            <circle cx="42" cy="42" r="34" fill="none" stroke="var(--teal)" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - pct)).toFixed(1)}"/>
+          </svg>
+          <div class="rlabel">${Math.round(pct * 100)}%</div>
+        </div>
+        <div class="gtext"><b>Daily goal</b>
+          <div>${S.todayXp} / ${goal} XP today · 🔥 ${S.streak || 0}-day streak</div>
+          ${pct >= 1 ? '<div style="color:var(--green);font-weight:700">Goal reached — amazing! 🎉</div>' : ''}
+        </div>
+      </div>
+      <div class="quick-card">
+        <div><b>🚀 Quick start</b></div>
+        <div style="font-size:13px;opacity:.9">Recommended next: <b>${rec.icon} ${rec.name}</b></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="qbtn" id="qsPlay">Play now</button>
+          <button class="focusbtn" id="qsFocus">🎯 Focus session</button>
+          <button class="qbtn" id="qsDaily" style="background:#fff;color:#7a68f0">📄 Daily practice</button>
+        </div>
+      </div>
+    </div>
+    ${reviewHtml}
+    <div class="tabs" id="gradeTabs">
+      ${['all', 0, 1, 2, 3, 4, 5, 6].map(g => `<button class="tab ${String(gradeFilter) === String(g) ? 'active' : ''}" data-g="${g}">${g === 'all' ? 'All grades' : g === 0 ? 'Kindergarten' : 'Grade ' + g}</button>`).join('')}
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+    <footer class="credits">MathSpark · progress is saved on this device only · made with ❤️</footer>
+  `;
+  $('#qsPlay').onclick = () => { AudioFX.click(); startPractice(rec.id); };
+  $('#qsFocus').onclick = () => { AudioFX.click(); openFocusModal(); };
+  $('#qsDaily').onclick = () => { AudioFX.click(); openDailyModal(); };
+  const qr = $('#qsReview'); if (qr) qr.onclick = () => { AudioFX.click(); startReviewSession(); };
+  $('#gradeTabs').querySelectorAll('.tab').forEach(b => {
+    b.onclick = () => { AudioFX.click(); gradeFilter = b.dataset.g === 'all' ? 'all' : Number(b.dataset.g); renderHome(); };
+  });
+  renderTopicGrid();
+}
+function renderTopicGrid() {
+  const el = $('#tgrid');
+  const list = TOPICS.filter(t => gradeFilter === 'all' || t.grade === gradeFilter).slice().sort((a, b) => a.grade - b.grade);
+  el.innerHTML = list.map(t => `
+    <div class="tcard">
+      <div class="band g${t.grade}"></div>
+      <div class="tbody">
+        <div class="tname"><span>${t.icon}</span> ${t.name} <span class="muted" style="font-size:11px;font-weight:400">${t.grade === 0 ? 'Kinder' : 'Gr ' + t.grade}</span></div>
+        <div class="tblurb">${t.blurb}</div>
+        <div class="stars" title="Level">${starsFor(t.id)}</div>
+        <div class="mbar"><i style="width:${masteryPct(t.id)}%"></i></div>
+        <div class="tactions">
+          <button class="btn small ghost" data-learn="${t.id}">📖 Learn</button>
+          <button class="btn small" data-play="${t.id}" style="background:${t.color}">🎮 Practice</button>
+        </div>
+      </div>
+    </div>`).join('');
+  el.querySelectorAll('[data-learn]').forEach(b => { b.onclick = () => { AudioFX.click(); renderLearn(b.dataset.learn); showScreen('learn'); }; });
+  el.querySelectorAll('[data-play]').forEach(b => { b.onclick = () => { AudioFX.click(); startPractice(b.dataset.play); }; });
+}
+
+/* ---------- learn ---------- */
+function renderLearn(id) {
+  const t = TOPICS.find(x => x.id === id);
+  const c = t.concept;
+  const el = $('#screen-learn');
+  el.innerHTML = `
+    <div class="backrow"><button class="btn ghost" id="lBack">← Back to topics</button></div>
+    <div class="learn-card">
+      <h2>${t.icon} ${c.title}</h2>
+      ${c.body.map(p => `<p>${p}</p>`).join('')}
+      <ul>${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      <div class="demo-box">
+        <div class="dprompt">Example: ${c.demo.prompt}</div>
+        ${c.demo.build()}
+        <div class="dexplain">${c.demo.explain}</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" id="lPlay" style="background:${t.color}">🎮 Practice ${t.name}</button>
+        <button class="btn ghost" id="lBack2">Back</button>
+      </div>
+    </div>`;
+  $('#lBack').onclick = $('#lBack2').onclick = () => { AudioFX.click(); renderHome(); showScreen('home'); };
+  $('#lPlay').onclick = () => { AudioFX.click(); startPractice(id); };
+}
+
+/* ---------- practice engine ---------- */
+let P = null;
+let F = null;
+let R = null;
+
+function startPractice(topicId, level) {
+  const t = TOPICS.find(x => x.id === topicId);
+  const ts = topicState(topicId);
+  P = {
+    topic: t,
+    level: Math.min(3, Math.max(1, level || ts.level)),
+    problem: null, phase: 'answer', stepIdx: 0, firstTry: true,
+    choiceSel: null, transfer: null, transferTries: 0, concept: null,
+    usedConcepts: [], sessionXp: 0
+  };
+  newProblem();
+  showScreen('practice');
+}
+function newProblem() {
+  P.problem = P.topic.gen(P.level);
+  P.phase = 'answer'; P.stepIdx = 0; P.firstTry = true; P.choiceSel = null;
+  P.transfer = null; P.transferTries = 0; P.concept = null; P.sessionXp = 0;
+  renderPractice();
+}
+/* ---------- review session (spaced repetition) ---------- */
+function startReviewSession() {
+  const due = dueReviews();
+  if (!due.length) return;
+  R = { queue: due.slice(), qi: 0, correct: 0, wrong: 0 };
+  showScreen('practice');
+  renderReviewItem();
+}
+function renderReviewItem() {
+  const snap = R.queue[R.qi];
+  const t = TOPICS.find(x => x.id === snap.topic) || TOPICS[0];
+  P = {
+    topic: t, level: snap.level, problem: snap, phase: 'answer', stepIdx: 0, firstTry: true,
+    choiceSel: null, transfer: null, transferTries: 0, concept: null,
+    usedConcepts: [], sessionXp: 0, reviewSnap: snap
+  };
+  renderPractice();
+}
+function nextReview() {
+  R.qi++;
+  if (R.qi < R.queue.length) renderReviewItem();
+  else endReviewSession();
+}
+function endReviewSession() {
+  const c = R.correct, w = R.wrong;
+  R = null;
+  renderHome(); showScreen('home');
+  openModal(`
+    <h3>🔁 Review complete!</h3>
+    <p style="font-size:15px;line-height:1.6">You got <b>${c}</b> right${w ? ` — <b>${w}</b> ${w > 1 ? 'will' : 'will'} come back in about 20 minutes.` : '. Memory locked in! 🧠'}</p>
+    <div class="mactions"><button class="btn" id="rvOk">OK</button></div>
+  `);
+  $('#rvOk').onclick = closeModal;
+}
+function renderPractice() {
+  const t = P.topic;
+  const el = $('#screen-practice');
+  el.innerHTML = `
+    <div class="practice-head">
+      <button class="btn ghost" id="pBack">← ${F ? 'End session' : 'Back'}</button>
+      <div class="p-topic"><span>${t.icon}</span> ${t.name} <span class="lvl" title="Level">${'★'.repeat(P.level)}${'☆'.repeat(3 - P.level)}</span></div>
+    </div>
+    <div class="card prompt-card" id="promptCard"></div>
+    <div class="steps-area" id="stepsArea"></div>
+    <div class="follow-area" id="followArea"></div>
+  `;
+  $('#pBack').onclick = () => { AudioFX.click(); if (R) { R = null; renderHome(); showScreen('home'); } else if (F) endFocusSession(true); else { renderHome(); showScreen('home'); } };
+  renderPromptCard();
+}
+function renderPromptCard() {
+  const pr = P.problem;
+  const card = $('#promptCard');
+  card.innerHTML = `
+    <div style="display:flex;align-items:flex-start;gap:10px">
+      <div class="prompt" style="flex:1">${pr.promptHTML}</div>
+      <button class="iconbtn" id="btnSpeak" title="Read the problem aloud" style="flex:0 0 auto;margin-top:2px">🔊</button>
+    </div>
+    <div class="inputs" id="inputsBox"></div>
+    <div class="p-actions">
+      <button class="btn" id="btnCheck" style="background:${P.topic.color}">Check answer</button>
+      <button class="btn ghost" id="btnHint">💡 Hint</button>
+      <button class="btn ghost" id="btnSteps">🧭 Show me the steps</button>
+    </div>
+    <div id="fbBox"></div>
+    <div id="hintBox" class="hintbox hidden"></div>
+  `;
+  renderInputs($('#inputsBox'), pr.inputs);
+  $('#btnCheck').onclick = checkAnswer;
+  $('#btnSpeak').onclick = () => { speak(pr.promptHTML); };
+  $('#btnHint').onclick = showHint;
+  $('#btnSteps').onclick = () => { AudioFX.click(); P.firstTry = false; renderSolution(); };
+  card.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); }));
+}
+function renderInputs(box, inputs) {
+  box.innerHTML = '';
+  inputs.forEach(inp => {
+    if (inp.type === 'number') {
+      box.appendChild(h(`<div class="field"><label>${inp.label}</label><input class="numin" type="text" inputmode="decimal" data-key="${inp.key}" autocomplete="off"></div>`));
+    } else if (inp.type === 'fraction') {
+      box.appendChild(h(`<div class="field"><label>${inp.label}</label>
+        <div class="frac-input"><input class="numin" type="text" inputmode="numeric" data-key="${inp.key}:n" autocomplete="off"><div class="fbar"></div><input class="numin" type="text" inputmode="numeric" data-key="${inp.key}:d" autocomplete="off"></div></div>`));
+    } else if (inp.type === 'choice') {
+      const f = h(`<div class="field" style="width:100%"><label>${inp.label}</label><div class="opts">${inp.options.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div></div>`);
+      box.appendChild(f);
+      f.querySelectorAll('.opt').forEach(b => {
+        b.onclick = () => {
+          AudioFX.click();
+          f.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+          b.classList.add('sel');
+          P.choiceSel = Number(b.dataset.i);
+        };
+      });
+    }
+  });
+}
+function readValues(box, inputs) {
+  const vals = {};
+  for (const inp of inputs) {
+    if (inp.type === 'number') {
+      const el = box.querySelector(`[data-key="${inp.key}"]`);
+      const raw = el.value.trim().replace(/,/g, '');
+      if (raw === '') return null;
+      const v = Number(raw);
+      if (isNaN(v)) return null;
+      vals[inp.key] = v;
+    } else if (inp.type === 'fraction') {
+      const n = box.querySelector(`[data-key="${inp.key}:n"]`).value.trim();
+      const d = box.querySelector(`[data-key="${inp.key}:d"]`).value.trim();
+      if (n === '' || d === '') return null;
+      const nn = Number(n), dd = Number(d);
+      if (isNaN(nn) || isNaN(dd) || dd === 0) return null;
+      vals[inp.key] = { n: nn, d: dd };
+    } else if (inp.type === 'choice') {
+      if (P.choiceSel == null) return null;
+      vals[inp.key] = P.choiceSel;
+    }
+  }
+  return vals;
+}
+function valuesMatch(inputs, vals, answer) {
+  for (const inp of inputs) {
+    const v = vals[inp.key], a = answer[inp.key];
+    if (inp.type === 'number') { if (Math.abs(v - a) > (inp.tol || 0.0001)) return false; }
+    else if (inp.type === 'fraction') { if (!sameFrac(v, a)) return false; }
+    else if (inp.type === 'choice') { if (v !== a) return false; }
+  }
+  return true;
+}
+function checkAnswer() {
+  const vals = readValues($('#inputsBox'), P.problem.inputs);
+  if (vals == null) { showFb('no', 'Please fill in all the boxes first. 🙂'); return; }
+  if (valuesMatch(P.problem.inputs, vals, P.problem.answer)) onCorrect();
+  else onWrong(vals);
+}
+function showFb(cls, html) { $('#fbBox').innerHTML = `<div class="fb ${cls}">${html}</div>`; }
+
+const PRAISE = ['Awesome! 🎉', 'You got it! ⭐', 'Perfect! 💯', 'Nice work! 🚀', 'Brilliant! 🧠', "Yes! That's it! ✅"];
+const ENCOURAGE = ["Not quite — no worries, let's figure it out together. 💪", "Almost! Let's walk through it step by step.", "Good try! Let's see the steps together."];
+
+function onCorrect() {
+  AudioFX.correct();
+  const ts = topicState(P.topic.id);
+  ts.correct++;
+  let xp = 12;
+  if (P.firstTry) {
+    if (ts.correct >= 3 && P.level < 3) { P.level++; ts.correct = 0; }
+  } else xp = 6;
+  addXP(xp); P.sessionXp += xp;
+  logResult(P.topic.id, P.firstTry);
+  $('#btnCheck').disabled = true;
+  $('#btnHint').disabled = true;
+  if (R) {
+    R.correct++;
+    if (P.reviewSnap) dropSnap(P.reviewSnap);
+    showFb('ok', `<b>${pick(PRAISE)}</b> +${xp} XP — that memory is locked in! 🔒`);
+    $('#fbBox').insertAdjacentHTML('beforeend', `
+      <div style="margin-top:12px">
+        <button class="btn" id="rNext">${R.qi + 1 < R.queue.length ? 'Next review ➜' : 'Finish review ✓'}</button>
+      </div>`);
+    $('#rNext').onclick = () => { AudioFX.click(); nextReview(); };
+    return;
+  }
+  if (F) {
+    F.done++; $('#fDone').textContent = F.done;
+    showFb('ok', `<b>${pick(PRAISE)}</b> +${xp} XP — next problem coming up…`);
+    setTimeout(() => { if (F) nextFocusTopic(); }, 1500);
+  } else {
+    showFb('ok', `<b>${pick(PRAISE)}</b> +${xp} XP${P.firstTry ? '' : ' — coming back after the steps still counts!'}`);
+    $('#fbBox').insertAdjacentHTML('beforeend', `
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="nNext">Next problem ➜</button>
+        ${P.level < 3 ? `<button class="btn amber" id="nHarder">Try level ${P.level + 1} ⬆</button>` : ''}
+        <button class="btn ghost" id="nHome">Finish</button>
+      </div>`);
+    $('#nNext').onclick = () => { AudioFX.click(); newProblem(); };
+    const nh = $('#nHarder'); if (nh) nh.onclick = () => { AudioFX.click(); P.level++; newProblem(); };
+    $('#nHome').onclick = () => { AudioFX.click(); renderHome(); showScreen('home'); };
+  }
+}
+function onWrong(vals) {
+  AudioFX.wrong();
+  const ts = topicState(P.topic.id);
+  if (P.firstTry) { P.firstTry = false; ts.wrong++; logResult(P.topic.id, false); if (!R) captureMiss(); }
+  const diag = vals ? diagnoseWrong(P.topic.id, P.problem, vals) : null;
+  showFb('no', `<b>${pick(ENCOURAGE)}</b> Let's break it down step by step below.${diag ? `<div class="hintbox" style="margin-top:8px">💡 <b>Tip:</b> ${diag}</div>` : ''}`);
+  $('#btnCheck').disabled = true;
+  $('#btnHint').disabled = true;
+  if (R) {
+    R.wrong++;
+    const snap = P.reviewSnap;
+    if (snap) { snap.reps = (snap.reps || 0) + 1; snap.dueAt = Date.now() + 20 * 60 * 1000; save(); }
+    renderSolution();
+    return;
+  }
+  renderSolution();
+}
+/* ---------- misconception-aware hints ---------- */
+const stripT = s => String(s).replace(/<[^>]+>/g, '');
+const normT = s => stripT(s).replace(/&nbsp;/g, ' ').replace(/\u2212/g, '-').replace(/\u00d7/g, '*').replace(/\u00f7/g, '/').replace(/,/g, '');
+const gcdT = (a, b) => b ? gcdT(b, a % b) : Math.abs(a);
+function evalLTR(expr) {
+  let s = expr, guard = 0;
+  while (s.includes('(') && guard++ < 10) s = s.replace(/\(([^()]+)\)/g, x => { try { return String(eval(x.slice(1, -1))); } catch (e) { return x; } });
+  const toks = s.match(/\d+\.?\d*|[+\-*/]/g) || [];
+  if (!toks.length) return NaN;
+  let acc = Number(toks[0]);
+  for (let i = 1; i + 1 < toks.length; i += 2) {
+    const op = toks[i], b = Number(toks[i + 1]);
+    acc = op === '+' ? acc + b : op === '-' ? acc - b : op === '*' ? acc * b : acc / b;
+  }
+  return acc;
+}
+const DIAGNOSE = {
+  rounding(pr, v) {
+    const m = normT(pr.promptHTML).match(/Round (\d+) to the nearest (\d+)/);
+    if (!m || v.v == null) return null;
+    const n = +m[1], p = +m[2], ans = pr.answer.v;
+    if (v.v % p !== 0) return `Your answer isn't a multiple of ${p} — rounding to the nearest ${p} always lands ON a multiple of ${p}.`;
+    if (v.v !== ans) {
+      const rem = Math.abs(n % p), up = rem * 2 >= p;
+      return `So close! Look at the digit just RIGHT of the ${p} place in ${n}: it is ${rem} — ${up ? '5 or more means round UP' : '4 or less means round DOWN'}. ${n} rounds to ${ans}.`;
+    }
+    return null;
+  },
+  multiplication(pr, v) {
+    const m = normT(pr.promptHTML).match(/Multiply: (\d+) \* (\d+)/);
+    if (!m || v.v == null) return null;
+    const a = +m[1], b = +m[2], exp = a * b;
+    if (v.v === a + b) return `That's ${a} + ${b} — check the operation sign, it's multiplication!`;
+    if (v.v === exp + a || v.v === exp + b) return `One extra group slipped in — count the groups carefully: ${a} × ${b}.`;
+    return `Break it into partial products: multiply each part separately, shift each row by place value, then add them up.`;
+  },
+  division(pr, v) {
+    const m = normT(pr.promptHTML).match(/Divide: (\d+) \/ (\d+)/);
+    if (!m) return null;
+    const n = +m[1], d = +m[2];
+    if (v.v != null) {
+      if ((v.v + 1) * d <= n && v.v * d !== n) return `Almost — ${d} × ${v.v + 1} still fits into ${n}. Then check: divisor × quotient + remainder = dividend.`;
+      return `Check it: does ${d} × ${v.v} plus the remainder give back ${n}?`;
+    }
+    if (v.q != null && v.r != null) {
+      if (v.r >= d) return `Your remainder (${v.r}) is bigger than the divisor (${d}) — you can divide at least once more!`;
+      if (d * v.q + v.r !== n) return `Check: ${d} × ${v.q} + ${v.r} should equal ${n}. Recount how many times ${d} fits.`;
+    }
+    return null;
+  },
+  'fraction-equivalent'(pr, v) {
+    const txt = normT(pr.promptHTML);
+    if (v.v != null) {
+      const m = txt.match(/(\d+)\/(\d+) = \?\/(\d+)/);
+      if (m) return `The bottom was scaled (${m[2]} → ${m[3]}), so the top must scale the same way: ${m[1]} × (${m[3]} ÷ ${m[2]}).`;
+    }
+    if (v.c != null) return `Put both fractions over a COMMON denominator first (same-size parts), then compare the numerators.`;
+    if (v.f != null) {
+      const m = txt.match(/Write (\d+)\/(\d+) in simplest form/);
+      if (m) {
+        const on = +m[1], od = +m[2];
+        if (v.f.n * od === on * v.f.d && gcdT(v.f.n, v.f.d) > 1)
+          return `That's equivalent — but not in SIMPLEST form. Divide the top and bottom by their greatest common factor (${gcdT(v.f.n, v.f.d)}).`;
+        return `Find the GCF of ${on} and ${od}, then divide BOTH the top and bottom by it.`;
+      }
+    }
+    return null;
+  },
+  'fraction-ops'(pr, v) {
+    if (!v.f) return null;
+    const txt = normT(pr.promptHTML);
+    const m = txt.match(/(\d+)\/(\d+) ([+-]) (\d+)\/(\d+)/);
+    if (m) {
+      const a = +m[1], b = +m[2], c = +m[4], d = +m[5];
+      if (v.f.d === b + d && v.f.n === (m[3] === '+' ? a + c : a - c))
+        return `You added the DENOMINATORS too — the parts must be the same size first! Find a common denominator, then add or subtract only the numerators.`;
+      return `Convert each fraction to the common denominator, then ${m[3] === '+' ? 'add' : 'subtract'} ONLY the numerators — the denominator stays the same.`;
+    }
+    const pm = txt.match(/cut into (\d+) equal slices\. She eats (\d+) slices/);
+    if (pm) {
+      if (v.f.n === +pm[2]) return `That's the amount EATEN — the question asks what's LEFT. Subtract: ${pm[1]} − ${pm[2]}.`;
+      return `The total slices are the denominator; count what's LEFT for the numerator.`;
+    }
+    return null;
+  },
+  'fraction-multiply'(pr, v) {
+    if (!v.f) return null;
+    const txt = normT(pr.promptHTML);
+    const m = txt.match(/(\d+)\/(\d+) \* (\d+)/);
+    if (!m) return null;
+    const a = +m[1], b = +m[2], c = +m[3];
+    if (v.f.n === a + c && v.f.d === b + 1)
+      return `You ADDED across — multiplying fractions means multiply straight across: tops × tops, bottoms × bottoms.`;
+    return `Write the whole number as a fraction (over 1), then multiply the numerators together and the denominators together. Simplify if you can.`;
+  },
+  decimals(pr, v) {
+    if (v.v == null) return null;
+    const txt = normT(pr.promptHTML);
+    const m = txt.match(/([\d.]+) ([+-]) ([\d.]+)/);
+    if (m) {
+      const a = +m[1], b = +m[3], exp = m[2] === '+' ? a + b : a - b;
+      if (Math.abs(v.v - exp * 10) < 1e-9 || Math.abs(v.v - exp / 10) < 1e-9)
+        return `Decimal point alert! Line up the decimal points vertically — the digits after the point must stay aligned.`;
+      if (m[2] === '-' && v.v < 0) return `Watch the order: here we subtract the smaller number from the larger one.`;
+      return `Line up the decimal points, add or subtract column by column, then bring the decimal point straight down.`;
+    }
+    const mm = txt.match(/([\d.]+) \* (\d+)/);
+    if (mm) return `Count the total decimal places in both factors — the answer must have exactly that many decimal places.`;
+    return null;
+  },
+  'order-ops'(pr, v) {
+    if (v.v == null) return null;
+    const m = normT(pr.promptHTML).match(/Evaluate: (.+)$/);
+    if (!m) return null;
+    const expr = m[1];
+    let correct;
+    try { correct = eval(expr); } catch (e) { correct = NaN; }
+    const ltr = evalLTR(expr);
+    if (!isNaN(correct) && Math.abs(v.v - ltr) < 1e-9 && Math.abs(v.v - correct) > 1e-9)
+      return `That's the left-to-right answer — but PEMDAS says do × and ÷ BEFORE + and −. Redo it with the correct order.`;
+    return `Order of operations: parentheses first, then × and ÷ (left to right), then + and − (left to right).`;
+  },
+  ratios(pr, v) {
+    if (v.v == null && v.c == null) return null;
+    const txt = normT(pr.promptHTML);
+    const nt = txt.match(/A notebook costs \$(\d+(?:\.\d+)?). What do (\d+) notebooks cost/);
+    if (nt && v.v != null) {
+      if (v.v === +nt[1] + +nt[2]) return `That's a sum — the total cost is price × number: multiply ${nt[1]} × ${nt[2]}.`;
+      return `Each notebook costs the same, so multiply the price by the number of notebooks.`;
+    }
+    const st = txt.match(/Store A sells (\d+) granola bars for \$(\d+(?:\.\d+)?). Store B sells (\d+) for \$(\d+(?:\.\d+)?)/);
+    if (st && v.c != null)
+      return `Compute the price per ONE bar at EACH store (divide total by count), then pick the SMALLER unit rate.`;
+    return null;
+  },
+  percent(pr, v) {
+    if (v.v == null) return null;
+    const txt = normT(pr.promptHTML);
+    const m = txt.match(/What is ([\d.]+)% of ([\d.]+)/);
+    if (m) {
+      const p = +m[1], n = +m[2];
+      if (Math.abs(v.v - p * n) < 1e-9) return `You forgot "per 100"! Percent means divide by 100 first (move the decimal two places left), THEN multiply: ${p / 100} × ${n}.`;
+      return `Turn ${p}% into a decimal (${p / 100}), then multiply by ${n}.`;
+    }
+    const rv = txt.match(/([\d.]+) is ([\d.]+)% of what number/);
+    if (rv) return `Set up an equation: (${+rv[2]} ÷ 100) × ? = ${rv[1]}. To undo the multiplication, DIVIDE both sides.`;
+    return null;
+  },
+  equations(pr, v) {
+    if (v.v == null) return null;
+    const m = normT(pr.promptHTML).match(/Solve for x:\s*(.+)/);
+    if (!m) return null;
+    const eq = m[1];
+    let m2;
+    if (v.v < 0) return `Sign check — when you undo a +, use −, and remember to do the SAME thing to BOTH sides.`;
+    if ((m2 = eq.match(/(\d+)x \+ (\d+) = (\d+)/))) {
+      if (v.v === (+m2[3] + +m2[2]) / +m2[1]) return `You ADDED ${m2[2]} instead of subtracting it — undo step by step: subtract ${m2[2]} from both sides first, then divide by ${m2[1]}.`;
+      return `Undo step by step: first get the x-term alone (do the opposite of +${m2[2]} to both sides), then divide both sides by ${m2[1]}.`;
+    }
+    if ((m2 = eq.match(/\bx \+ (\d+) = (\d+)/))) return `Undo the +${m2[1]}: subtract ${m2[1]} from BOTH sides.`;
+    if ((m2 = eq.match(/\bx - (\d+) = (\d+)/))) return `Undo the −${m2[1]}: add ${m2[1]} to BOTH sides.`;
+    if ((m2 = eq.match(/(\d+)x = (\d+)/))) return `x is being multiplied by ${m2[1]} — undo it by DIVIDING both sides by ${m2[1]}.`;
+    return `Whatever you do to one side, do the SAME to the other side — that keeps the equation balanced.`;
+  },
+  integers(pr, v) {
+    if (v.v == null) return null;
+    const txt = normT(pr.promptHTML);
+    const m = txt.match(/\((-?\d+)\) \+ \((-?\d+)\)/);
+    if (m) {
+      const a = +m[1], b = +m[2];
+      if (a < 0 && b < 0 && v.v > 0) return `Both numbers are negative — the sum must be MORE negative. Think: owing $${Math.abs(a)} plus owing $${Math.abs(b)}.`;
+      return `Think of negatives as money you owe, then combine carefully using the sign rules.`;
+    }
+    const m2 = txt.match(/^(\d+) ([+-]) \((-?\d+)\)/);
+    if (m2) {
+      const a = +m2[1], b = +m2[3];
+      if (m2[2] === '-' && b < 0 && v.v === a + b) return `Subtracting a NEGATIVE is the same as ADDING — two wrongs make a right! ${a} − (${b}) = ${a} + ${Math.abs(b)}.`;
+      if (m2[2] === '+' && b < 0 && v.v === a - b) return `Adding a negative moves you LEFT on the number line: ${a} + (${b}) = ${a} − ${Math.abs(b)}.`;
+      return `Use a number line: start at ${a}, then move in the direction the signs tell you.`;
+    }
+    const m3 = txt.match(/temperature was (-?\d+)°F.*?dropped (\d+)°.*?rose (\d+)°/);
+    if (m3) return `Track the changes one at a time: start at ${m3[1]}, move DOWN ${m3[2]}, then UP ${m3[3]} — one step at a time.`;
+    return null;
+  },
+  'triangle-area'(pr, v) {
+    if (v.v == null) return null;
+    const txt = normT(pr.promptHTML);
+    const m = txt.match(/base (\d+(?:\.\d+)?) cm and height (\d+(?:\.\d+)?) cm/);
+    if (m) {
+      if (Math.abs(v.v - +m[1] * +m[2]) < 1e-9) return `That's the RECTANGLE's area! A triangle is exactly HALF of it — don't forget to divide by 2.`;
+      return `Area of a triangle = base × height ÷ 2. Multiply first, then divide by 2.`;
+    }
+    const rm = txt.match(/area ([\d.]+) square cm and height (\d+(?:\.\d+)?) cm/);
+    if (rm) {
+      if (Math.abs(v.v - +rm[1] / +rm[2]) < 1e-9) return `You divided but forgot to UNDO first: base = area × 2 ÷ height.`;
+      return `To find the base, undo the formula: multiply the area by 2 first, then divide by the height.`;
+    }
+    return null;
+  }
+};
+function diagnoseWrong(topicId, pr, vals) {
+  try { const f = DIAGNOSE[topicId]; return f ? f(pr, vals) : null; } catch (e) { return null; }
+}
+function showHint() {
+  AudioFX.click();
+  const box = $('#hintBox');
+  let diag = null;
+  const vals = readValues($('#inputsBox'), P.problem.inputs);
+  if (vals) diag = diagnoseWrong(P.topic.id, P.problem, vals);
+  box.classList.remove('hidden');
+  if (diag) {
+    box.innerHTML = `<b>💡 Hint:</b> ${diag}`;
+  } else {
+    const st = P.problem.steps[0];
+    box.innerHTML = `<b>💡 Hint:</b> ${st.html}${st.viz ? `<div class="stepviz">${st.viz}</div>` : ''}`;
+  }
+  $('#btnHint').disabled = true;
+}
+function stepEl(st, i) {
+  return h(`<div class="step">
+    <div class="step-n">${i + 1}</div>
+    <div class="step-body"><b class="st">${st.title}</b><div>${st.html}</div>${st.viz ? `<div class="stepviz">${st.viz}</div>` : ''}${st.html2 ? `<div class="stepviz">${st.html2}</div>` : ''}</div>
+  </div>`);
+}
+function renderSolution() {
+  const area = $('#stepsArea');
+  area.innerHTML = '';
+  let idx = 0, btnHolder = null;
+  const next = () => {
+    if (btnHolder) btnHolder.remove();
+    area.appendChild(stepEl(P.problem.steps[idx], idx));
+    idx++;
+    if (idx < P.problem.steps.length) {
+      btnHolder = h(`<div style="text-align:right"><button class="btn violet">Next step ➜</button></div>`);
+      btnHolder.querySelector('button').onclick = () => { AudioFX.click(); next(); };
+      area.appendChild(btnHolder);
+    } else {
+      area.appendChild(h(`<div class="hintbox">💡 <b>Key idea:</b> ${P.problem.explain}</div>`));
+      const b = h(R
+        ? `<div style="text-align:right;margin-top:10px"><button class="btn" style="background:var(--amber)">Save for later & continue ➜</button></div>`
+        : `<div style="text-align:right;margin-top:10px"><button class="btn" style="background:var(--violet)">I get it — try a similar problem ➜</button></div>`);
+      b.querySelector('button').onclick = () => { AudioFX.click(); if (R) nextReview(); else renderTransfer(); };
+      area.appendChild(b);
+    }
+  };
+  next();
+}
+function fmtAnswerVal(inp, av) {
+  if (inp.type === 'fraction') return `${av.n}/${av.d}`;
+  if (inp.type === 'choice') return inp.options[av];
+  return String(av);
+}
+function renderTransfer() {
+  P.choiceSel = null;
+  P.transfer = P.topic.gen(P.level);
+  const area = $('#followArea');
+  area.innerHTML = `
+    <div class="fu-badge" id="tBadge">🧠 Understanding check 1 of 2 — solve a similar problem</div>
+    <div class="card">
+      <div class="prompt">${P.transfer.promptHTML}</div>
+      <div class="inputs" id="tInputs"></div>
+      <div class="p-actions">
+        <button class="btn" id="tCheck" style="background:var(--violet)">Check</button>
+        <button class="btn ghost" id="tSkip">Skip</button>
+      </div>
+      <div id="tFb"></div>
+    </div>`;
+  renderInputs($('#tInputs'), P.transfer.inputs);
+  $('#tInputs').querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') $('#tCheck').click(); }));
+  $('#tSkip').onclick = () => { AudioFX.click(); renderConcept(); };
+  $('#tCheck').onclick = () => {
+    const vals = readValues($('#tInputs'), P.transfer.inputs);
+    if (vals == null) { $('#tFb').innerHTML = '<div class="fb no">Fill in the boxes first 🙂</div>'; return; }
+    const ts = topicState(P.topic.id);
+    if (valuesMatch(P.transfer.inputs, vals, P.transfer.answer)) {
+      AudioFX.correct();
+      ts.fuCorrect++; addXP(6); P.sessionXp += 6;
+      $('#tFb').innerHTML = '<div class="fb ok"><b>Yes! You really understand it. +6 XP</b></div>';
+      $('#tCheck').disabled = true; $('#tSkip').disabled = true;
+      $('#tBadge').textContent = '✓ Check 1 passed';
+      setTimeout(renderConcept, 1100);
+    } else {
+      AudioFX.wrong();
+      P.transferTries++; ts.fuWrong++;
+      if (P.transferTries >= 2) {
+        const txt = P.transfer.inputs.map(inp => fmtAnswerVal(inp, P.transfer.answer[inp.key])).join(',  ');
+        $('#tFb').innerHTML = `<div class="fb no">The answer was <b>${txt}</b>. Here's the thinking:<div class="stepviz" style="margin-top:8px">${P.transfer.steps.map(s => `<b>${s.title}</b><div>${s.html}</div>`).join('<hr style="border:none;border-top:1px solid var(--line);margin:8px 0">')}</div></div>`;
+        $('#tCheck').disabled = true;
+        setTimeout(renderConcept, 2800);
+      } else {
+        $('#tFb').innerHTML = '<div class="fb no">Not quite — take one more shot! You\'ve got this.</div>';
+      }
+    }
+  };
+}
+function renderConcept() {
+  if (!P) return;
+  P.choiceSel = null;
+  const bank = P.topic.concepts;
+  let idx = 0;
+  if (bank.length > 1) {
+    let guard = 0;
+    do { idx = rint(0, bank.length - 1); } while (P.usedConcepts.includes(idx) && P.usedConcepts.length < bank.length && guard++ < 30);
+  }
+  P.usedConcepts.push(idx);
+  const cq = bank[idx];
+  P.concept = cq;
+  const area = $('#followArea');
+  area.innerHTML = `
+    <div class="fu-badge">🧠 Understanding check 2 of 2 — think about WHY</div>
+    <div class="card">
+      <div class="prompt">${cq.q}</div>
+      <div class="opts" id="cOpts">${cq.options.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div class="p-actions"><button class="btn" id="cCheck" style="background:var(--violet)">Check</button></div>
+      <div id="cFb"></div>
+    </div>`;
+  area.querySelectorAll('#cOpts .opt').forEach(b => {
+    b.onclick = () => {
+      AudioFX.click();
+      area.querySelectorAll('#cOpts .opt').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel');
+      P.choiceSel = Number(b.dataset.i);
+    };
+  });
+  $('#cCheck').onclick = () => {
+    if (P.choiceSel == null) { $('#cFb').innerHTML = '<div class="fb no">Pick an answer first 🙂</div>'; return; }
+    const ts = topicState(P.topic.id);
+    if (P.choiceSel === cq.a) {
+      AudioFX.correct(); ts.fuCorrect++; addXP(4); P.sessionXp += 4;
+      $('#cFb').innerHTML = `<div class="fb ok"><b>Correct! +4 XP</b><div style="margin-top:6px">${cq.why}</div></div>`;
+    } else {
+      AudioFX.wrong(); ts.fuWrong++;
+      $('#cFb').innerHTML = `<div class="fb no"><b>Not quite.</b> ${cq.why}</div>`;
+    }
+    $('#cCheck').disabled = true;
+    setTimeout(renderDone, 1700);
+  };
+}
+function renderDone() {
+  if (!P) return;
+  const area = $('#followArea');
+  const ts = topicState(P.topic.id);
+  area.innerHTML = `
+    <div class="card done-card">
+      <div class="big">${ts.fuCorrect > 0 ? '🌟' : '💪'}</div>
+      <h3>Round complete!</h3>
+      <p>You earned <b>${P.sessionXp} XP</b> this round.${ts.fuCorrect > 0 ? ' And you aced the understanding checks — that means you REALLY get it.' : ' Keep practicing — the checks will come around again.'}</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+        <button class="btn" id="dNext">Next problem ➜</button>
+        <button class="btn ghost" id="dHome">Done for now</button>
+      </div>
+    </div>`;
+  $('#dNext').onclick = () => { AudioFX.click(); if (F) nextFocusTopic(); else newProblem(); };
+  $('#dHome').onclick = () => { AudioFX.click(); if (F) endFocusSession(true); else { renderHome(); showScreen('home'); } };
+  if (F) { F.done++; $('#fDone').textContent = F.done; }
+}
+
+/* ---------- focus sessions ---------- */
+function openFocusModal() {
+  const rec = recommendedTopic();
+  openModal(`
+    <h3>🎯 Focus session</h3>
+    <p class="muted" style="font-size:14px;line-height:1.5">A distraction-free workout: calm screen, countdown timer, and a rotating mix of recommended topics. Pick a length and go!</p>
+    <div class="mrow"><span>Session length</span>
+      <select id="fLen">${[10, 15, 20, 25].map(m => `<option value="${m}" ${S.settings.focusMin === m ? 'selected' : ''}>${m} minutes</option>`).join('')}</select></div>
+    <div class="mrow"><span>Topics</span><span class="muted" style="font-size:13px">Recommended mix (incl. ${rec.icon} ${rec.name})</span></div>
+    <div class="mrow"><span>Soft focus sound</span><input type="checkbox" id="fNoise" ${S.settings.noise ? 'checked' : ''}></div>
+    <div class="mactions">
+      <button class="btn ghost" id="fCancel">Cancel</button>
+      <button class="btn violet" id="fStart">Start ▶</button>
+    </div>
+  `);
+  $('#fCancel').onclick = closeModal;
+  $('#fStart').onclick = () => {
+    const min = Number($('#fLen').value);
+    const noise = $('#fNoise').checked;
+    S.settings.focusMin = min; save();
+    closeModal();
+    startFocusSession(min, noise);
+  };
+}
+function startFocusSession(min, noise) {
+  const rec = recommendedTopic();
+  const others = TOPICS.filter(t => t.id !== rec.id).sort(() => Math.random() - 0.5).slice(0, 2);
+  const revTopics = [...new Set(dueReviews().map(r => r.topic))].filter(id => id !== rec.id && TOPICS.some(t => t.id === id));
+  const queue = [rec.id].concat(revTopics).concat(others.map(t => t.id));
+  F = { queue, qi: 0, endAt: Date.now() + min * 60000, total: min * 60000, done: 0, startXp: S.xp, timer: null };
+  document.body.classList.add('focus');
+  if (noise) setNoise(true);
+  F.timer = setInterval(updateFocusTimer, 500);
+  updateFocusTimer();
+  startPractice(queue[0]);
+}
+function nextFocusTopic() {
+  if (!F) { newProblem(); return; }
+  F.qi = (F.qi + 1) % F.queue.length;
+  const t = TOPICS.find(x => x.id === F.queue[F.qi]) || pick(TOPICS);
+  P.topic = t;
+  P.level = topicState(t.id).level;
+  newProblem();
+}
+function updateFocusTimer() {
+  if (!F) return;
+  const left = Math.max(0, F.endAt - Date.now());
+  const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
+  $('#fTime').textContent = `${m}:${String(s).padStart(2, '0')}`;
+  const circ = 2 * Math.PI * 19;
+  $('#fRingCircle').setAttribute('stroke-dashoffset', (circ * (1 - left / F.total)).toFixed(1));
+  if (left <= 0) endFocusSession(false);
+}
+function endFocusSession(early) {
+  if (!F) return;
+  clearInterval(F.timer);
+  const done = F.done, xpEarned = S.xp - F.startXp;
+  F = null;
+  document.body.classList.remove('focus');
+  setNoise(false);
+  renderHome(); showScreen('home');
+  openModal(`
+    <h3>${early ? '🏁 Session ended' : '⏰ Focus session complete!'}</h3>
+    <p style="font-size:15px;line-height:1.6">You solved <b>${done}</b> problem(s) and earned <b>${xpEarned} XP</b>. ${done >= 3 ? 'Fantastic focus! 🌟' : done >= 1 ? 'Great start — your brain is warmed up! 🧠' : 'Tomorrow will be even better. 💪'}</p>
+    <div class="mactions"><button class="btn" id="fOk">Yay!</button></div>
+  `);
+  $('#fOk').onclick = closeModal;
+}
+
+/* ---------- modals: settings / report / help ---------- */
+function openSettings() {
+  openModal(`
+    <h3>⚙️ Settings</h3>
+    <div class="mrow"><span>Sound effects</span><input type="checkbox" id="sSound" ${S.settings.sound ? 'checked' : ''}></div>
+    <div class="mrow"><span>Focus sound (soft noise)</span><input type="checkbox" id="sNoise" ${S.settings.noise ? 'checked' : ''}></div>
+    <div class="mrow"><span>Default focus length</span>
+      <select id="sFocus">${[10, 15, 20, 25].map(m => `<option value="${m}" ${S.settings.focusMin === m ? 'selected' : ''}>${m} min</option>`).join('')}</select></div>
+    <div class="mrow"><span>Daily XP goal</span><input type="number" id="sGoal" value="${S.goals.xp}" min="10" max="500" step="10" style="width:90px"></div>
+    <div class="mrow"><span class="muted" style="font-size:12px">Progress is stored only on this device.</span><button class="btn ghost small" id="sReset">Reset all progress</button></div>
+    <div class="mactions"><button class="btn" id="sSave">Save</button></div>
+  `);
+  $('#sSave').onclick = () => {
+    S.settings.sound = $('#sSound').checked;
+    S.settings.focusMin = Number($('#sFocus').value);
+    S.goals.xp = Math.max(10, Number($('#sGoal').value) || 60);
+    const noise = $('#sNoise').checked;
+    S.settings.noise = noise; save();
+    setNoise(noise);
+    renderHeader(); closeModal();
+  };
+  $('#sReset').onclick = () => {
+    if (confirm('Erase all progress, XP and streak?')) {
+      localStorage.removeItem(STORE);
+      S = loadState(); ensureDay(); save();
+      renderHeader(); renderHome(); closeModal();
+    }
+  };
+}
+function openReport() {
+  const totalCorrect = S.log.filter(l => l.ok).length;
+  const total = S.log.length;
+  const acc = total ? Math.round(totalCorrect / total * 100) : 0;
+  const rows = TOPICS.map(t => {
+    const ts = topicState(t.id);
+    const tot = ts.correct + ts.wrong;
+    return `<tr><td>${t.icon} ${t.name}</td><td>${'★'.repeat(ts.level) || '—'}</td><td>${tot ? Math.round(ts.correct / tot * 100) + '%' : '—'}</td><td>${tot}</td></tr>`;
+  }).join('');
+  openModal(`
+    <h3>📊 Progress report</h3>
+    <p style="font-size:14px">Total XP: <b>${S.xp}</b> · Streak: <b>🔥 ${S.streak || 0}</b> · Recent accuracy: <b>${total ? acc + '% (' + totalCorrect + '/' + total + ')' : 'no practice yet'}</b>${dueReviews().length ? ` · 🔁 <b>${dueReviews().length}</b> awaiting review` : ''}</p>
+    <table class="report-table"><tr><th>Topic</th><th>Level</th><th>Accuracy</th><th>Attempts</th></tr>${rows}</table>
+    <p class="muted" style="font-size:12px;margin-top:10px">Levels go ★ → ★★ → ★★★: three correct answers in a row at one level unlocks the next.</p>
+    <div class="mactions"><button class="btn" id="rOk">Close</button></div>
+  `);
+  $('#rOk').onclick = closeModal;
+}
+function openHelp() {
+  openModal(`
+    <h3>❔ For grown-ups</h3>
+    <div style="font-size:14px;line-height:1.7">
+      <p><b>MathSpark</b> is offline practice for US grades K–6 math. It is one self-contained file — everything runs locally and progress is saved in the browser (localStorage) on this device only.</p>
+      <ul>
+        <li><b>📖 Learn</b> pages explain each idea with pictures first (number lines, area models, fraction bars, balance scales).</li>
+        <li><b>🎮 Practice</b> generates unlimited problems at 3 difficulty levels per topic. Wrong answers unlock step-by-step worked solutions with visuals — one step at a time.</li>
+        <li><b>🧠 Understanding checks</b>: after the steps, she solves a <i>similar</i> problem and answers a "why" question. That is how we verify real understanding, not memorization.</li>
+        <li><b>🔁 Smart review</b>: missed problems come back automatically (a banner appears on the home screen). Wrong answers also trigger a targeted tip that names the likely mistake — e.g. adding denominators instead of finding a common one, or forgetting to divide by 2 for triangle area.</li>
+        <li><b>🎯 Focus sessions</b> hide distractions, add a countdown timer (10–25 min) and optional soft noise, rotating through recommended topics.</li>
+        <li><b>📄 Daily practice</b>: a printable worksheet for any grade — new problems every day, with an answer key. Great for a morning routine.</li>
+        <li><b>🔊 Read aloud</b>: every problem has a speaker button, useful for younger readers or focus support.</li>
+        <li>Stars, XP and a daily goal keep motivation up; the 📊 report shows accuracy per topic.</li>
+      </ul>
+      <p class="muted">Tip: 10–15 minute focus sessions match typical attention spans for ages 9–12.</p>
+    </div>
+    <div class="mactions"><button class="btn" id="hOk">Got it</button></div>
+  `);
+  $('#hOk').onclick = closeModal;
+}
+
+/* ---------- init ---------- */
+function init() {
+  ensureDay(); save(); renderHeader(); renderHome();
+  $('#brandBtn').onclick = () => { renderHome(); showScreen('home'); };
+  $('#btnSettings').onclick = openSettings;
+  $('#btnReport').onclick = openReport;
+  $('#btnHelp').onclick = openHelp;
+  $('#fEnd').onclick = () => endFocusSession(true);
+  $('#modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+}
+init();
+
+/* test hook */
+window.APP = {
+  get state() { return S; },
+  TOPICS, V,
+  startPractice, practice: () => P, focus: () => F,
+  renderHome, newProblem, renderLearn
+};
+</script>
+</body>
+</html>
